@@ -4,8 +4,8 @@
 .env.*.local
 
 # Generated media
-output/
-assets/generated/
+data/output/
+data/assets/generated/
 
 # OS
 .DS_Store
@@ -13,12 +13,12 @@ Thumbs.db
 
 # Logs
 *.log
-analytics/*.tmp
+data/analytics/*.tmp
 
 # Node
 node_modules/
-remotion/node_modules/
-remotion/.render-props.json
-remotion/.slide-*.json
-remotion/public/generated/
-remotion/public/voiceovers/
+apps/remotion/node_modules/
+apps/remotion/.render-props.json
+apps/remotion/.slide-*.json
+apps/remotion/public/generated/
+apps/remotion/public/voiceovers/

@@ -4,18 +4,25 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate:script": "node scripts/generate-script.mjs",
-    "generate:microblog": "node scripts/generate-microblog.mjs",
-    "generate:asset": "node scripts/generate-asset.mjs",
-    "render:reel": "node scripts/render-reel.mjs",
-    "render:microblog": "node scripts/render-microblog.mjs",
-    "upload:tiktok": "node scripts/upload-tiktok.mjs",
-    "pipeline:reel": "node scripts/pipeline-reel.mjs",
-    "pipeline:carousel": "node scripts/pipeline-carousel.mjs",
-    "research:topics": "node scripts/research-topics.mjs",
-    "studio": "cd remotion && npm run studio"
+    "generate:script": "node pipeline/scripts/generate-script.mjs",
+    "generate:microblog": "node pipeline/scripts/generate-microblog.mjs",
+    "generate:asset": "node pipeline/scripts/generate-asset.mjs",
+    "render:reel": "node pipeline/scripts/render-reel.mjs",
+    "render:microblog": "node pipeline/scripts/render-microblog.mjs",
+    "upload:tiktok": "node pipeline/scripts/upload-tiktok.mjs",
+    "pipeline:reel": "node pipeline/scripts/pipeline-reel.mjs",
+    "pipeline:carousel": "node pipeline/scripts/pipeline-carousel.mjs",
+    "research:topics": "node pipeline/scripts/research-topics.mjs",
+    "studio": "cd apps/remotion && npm run studio",
+    "dashboard": "cd apps/dashboard && npm run dev",
+    "prepare": "husky"
   },
   "dependencies": {
     "msedge-tts": "^2.0.6"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.1",
+    "@commitlint/config-conventional": "^21.2.0",
+    "husky": "^9.1.7"
   }
 }
