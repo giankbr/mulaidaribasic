@@ -5,20 +5,20 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 import { Loader2, Play } from "lucide-react";
 import type { RunRecord, RunType } from "@/types/run";
 
 const TYPE_LABEL: Record<RunType, string> = {
-  reel: "Reel (TikTok video)",
-  carousel: "Carousel (microblog)",
-  research: "Research topik trending",
+  reel: "Reel",
+  carousel: "Carousel",
+  research: "Research",
+};
+
+const TYPE_HINT: Record<RunType, string> = {
+  reel: "Video TikTok — script → render → upload",
+  carousel: "Slide microblog — generate → render → queue",
+  research: "Scan tren, isi Content Calendar",
 };
 
 const TOPIC_PLACEHOLDER: Record<RunType, string> = {
@@ -66,48 +66,71 @@ export function RunLauncher({
   }
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-      {allowedTypes.length > 1 && (
-        <div className="w-full space-y-1.5 sm:w-56">
-          <Label className="text-xs text-muted-foreground">Tipe</Label>
-          <Select value={type} onValueChange={(v) => setType(v as RunType)}>
-            <SelectTrigger>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {allowedTypes.map((t) => (
-                <SelectItem key={t} value={t}>
+    <div className="space-y-4">
+      {allowedTypes.length > 1 ? (
+        <div className="space-y-1.5">
+          <Label className="text-xs text-muted-foreground">Mode</Label>
+          <div
+            role="tablist"
+            aria-label="Tipe pipeline"
+            className="flex flex-wrap gap-1 rounded-xl border border-border/60 bg-muted/40 p-1"
+          >
+            {allowedTypes.map((t) => {
+              const active = type === t;
+              return (
+                <button
+                  key={t}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setType(t)}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 text-sm font-medium transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.97]",
+                    active
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
+                  )}
+                >
                   {TYPE_LABEL[t]}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-xs text-muted-foreground">{TYPE_HINT[type]}</p>
         </div>
+      ) : (
+        <p className="text-xs text-muted-foreground">{TYPE_HINT[type]}</p>
       )}
-      <div className="flex-1 space-y-1.5">
-        <Label className="text-xs text-muted-foreground">Topik</Label>
-        <Input
-          value={topic}
-          onChange={(e) => setTopic(e.target.value)}
-          placeholder={TOPIC_PLACEHOLDER[type]}
-          onKeyDown={(e) => e.key === "Enter" && submit()}
-        />
-      </div>
-      {type !== "research" && (
-        <label className="flex items-center gap-2 pb-2 text-sm text-muted-foreground">
-          <input
-            type="checkbox"
-            checked={queue}
-            onChange={(e) => setQueue(e.target.checked)}
-            className="size-4 rounded border-input"
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div className="flex-1 space-y-1.5">
+          <Label className="text-xs text-muted-foreground">
+            {type === "research" ? "Sumber / path" : "Topik"}
+          </Label>
+          <Input
+            value={topic}
+            onChange={(e) => setTopic(e.target.value)}
+            placeholder={TOPIC_PLACEHOLDER[type]}
+            onKeyDown={(e) => e.key === "Enter" && submit()}
+            className="h-10"
           />
-          Queue upload
-        </label>
-      )}
-      <Button onClick={submit} disabled={loading}>
-        {loading ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
-        Jalankan
-      </Button>
+        </div>
+        {type !== "research" && (
+          <label className="flex cursor-pointer items-center gap-2 pb-2.5 text-sm text-muted-foreground select-none">
+            <input
+              type="checkbox"
+              checked={queue}
+              onChange={(e) => setQueue(e.target.checked)}
+              className="size-4 rounded border-input"
+            />
+            Queue upload
+          </label>
+        )}
+        <Button onClick={submit} disabled={loading} className="h-10 active:scale-[0.97]">
+          {loading ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
+          Jalankan
+        </Button>
+      </div>
     </div>
   );
 }

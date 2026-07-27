@@ -11,7 +11,7 @@ export function ModeToggle() {
     <Button
       variant="ghost"
       size="icon-sm"
-      className="ml-auto"
+      className="text-muted-foreground"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <SunIcon className="dark:hidden" />

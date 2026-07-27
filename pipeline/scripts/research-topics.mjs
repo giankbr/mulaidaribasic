@@ -45,11 +45,23 @@ function scoreItem(item) {
   return score;
 }
 
+function hookFromText(text) {
+  // First non-empty line, strip hashtags. Split on .!? only when they end a
+  // sentence (followed by space/end) — keeps code like `.value` / `.map`.
+  const line =
+    text
+      .split(/\n/)
+      .map((l) => l.replace(/#[\w.]+/g, "").trim())
+      .find((l) => l.length > 0) || text;
+  const cleaned = line.replace(/\s+/g, " ").trim();
+  const hook = cleaned.split(/[.!?]+(?:\s+|$)/)[0]?.trim() || cleaned;
+  return hook.slice(0, 120) || "Konsep IT basic untuk pemula";
+}
+
 function itemToTopic(item) {
   const text = (item.text || item.desc || item.description || "").trim();
-  const hook = text.split(/[.!?\n]/)[0]?.slice(0, 120) || "Konsep IT basic untuk pemula";
   return {
-    topic: hook,
+    topic: hookFromText(text),
     source: item.webVideoUrl || item.url || item.id || "unknown",
     engagement: item.playCount || item.views || item.diggCount || 0,
     score: scoreItem(item),

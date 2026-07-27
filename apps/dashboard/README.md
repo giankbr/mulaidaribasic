@@ -12,12 +12,11 @@ Open http://localhost:3000. Runs from `apps/dashboard/` — must live two levels
 ## Wired to the pipeline
 
 - **Dashboard** `/` — run stats + quick launcher
-- **Content Calendar** `/calendar` — reads `pipeline/calendar/next-topics.json` + `pipeline/config/schedule.json`, one-click run per topic
-- **Create Carousel** `/carousel` — prompt → `pipeline-carousel.mjs`
-- **AI Assistant** `/assistant` — prompt → reel/carousel/research, with suggestion chips
+- **Calendar** `/calendar` — reads `pipeline/calendar/next-topics.json` + `pipeline/config/schedule.json`, one-click run per topic
+- **Assistant** `/assistant` — chat UI untuk reel / carousel / research ( `/carousel` redirect ke sini)
 - **Content Pipeline** `/pipeline` — launcher + live run status/log
 - **Knowledge Hub** `/knowledge-hub` — index of generated reel scripts + microblog markdown from `content/reels` and `content/microblog`
-- **Idea Vault** `/idea-vault` — save/tag ideas (`data/ideas.json`), one-click trigger straight into the pipeline
+- **Ideas** `/idea-vault` — save/tag ideas (`data/ideas.json`), one-click trigger straight into the pipeline
 - **Prompt Library** `/prompt-library` — save/copy reusable prompt snippets (`data/prompts.json`)
 - **Asset Manager** `/asset-manager` — browse rendered reels (`data/output/reels`) and carousels (`data/output/microblog`) with inline preview
 - **Brand Studio** `/brand-studio` — read-only brand tokens (colors, handle, dimensions) parsed from `apps/remotion/src/lib/constants.ts`

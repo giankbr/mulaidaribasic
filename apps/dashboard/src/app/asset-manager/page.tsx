@@ -46,7 +46,9 @@ export default function AssetManagerPage() {
                     <CardTitle className="truncate text-sm font-medium">{reel.slug}</CardTitle>
                   </CardHeader>
                   <CardContent className="flex items-center gap-2 pb-3 pt-0 text-xs text-muted-foreground">
-                    <Badge variant="secondary">{formatSize(reel.sizeBytes)}</Badge>
+                    <Badge variant="secondary" className="rounded-full">
+                      {formatSize(reel.sizeBytes)}
+                    </Badge>
                     <span>{formatDate(reel.renderedAt)}</span>
                   </CardContent>
                 </Card>
@@ -77,7 +79,9 @@ export default function AssetManagerPage() {
                     <CardTitle className="truncate text-sm font-medium">{c.slug}</CardTitle>
                   </CardHeader>
                   <CardContent className="flex items-center gap-2 pb-3 pt-0 text-xs text-muted-foreground">
-                    <Badge variant="secondary">{c.slideCount} slide</Badge>
+                    <Badge variant="secondary" className="rounded-full">
+                      {c.slideCount} slide
+                    </Badge>
                     {c.hasCaption && <Badge variant="secondary">caption</Badge>}
                     <span>{formatDate(c.renderedAt)}</span>
                   </CardContent>

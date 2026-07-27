@@ -39,43 +39,45 @@ export default function KnowledgeHubPage() {
           </CardContent>
         </Card>
       ) : (
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Tipe</TableHead>
-              <TableHead>Judul</TableHead>
-              <TableHead>Pillar</TableHead>
-              <TableHead>Tanggal</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map((item) => (
-              <TableRow key={`${item.type}-${item.slug}`}>
-                <TableCell>
-                  <Badge variant="outline" className="capitalize">
-                    {item.type}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <Link
-                    href={`/knowledge-hub/${item.type}/${item.slug}`}
-                    className="font-medium hover:underline"
-                  >
-                    {item.title}
-                  </Link>
-                </TableCell>
-                <TableCell className="text-muted-foreground">{item.pillar}</TableCell>
-                <TableCell className="text-muted-foreground">{item.date}</TableCell>
-                <TableCell>
-                  <Badge variant="secondary" className="capitalize">
-                    {item.status}
-                  </Badge>
-                </TableCell>
+        <div className="overflow-hidden rounded-2xl border border-border/60 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_8px_24px_rgba(16,24,40,0.04)]">
+          <Table>
+            <TableHeader>
+              <TableRow className="border-border/50 hover:bg-transparent">
+                <TableHead className="text-xs text-muted-foreground">Tipe</TableHead>
+                <TableHead className="text-xs text-muted-foreground">Judul</TableHead>
+                <TableHead className="text-xs text-muted-foreground">Pillar</TableHead>
+                <TableHead className="text-xs text-muted-foreground">Tanggal</TableHead>
+                <TableHead className="text-xs text-muted-foreground">Status</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {items.map((item) => (
+                <TableRow key={`${item.type}-${item.slug}`} className="border-border/40">
+                  <TableCell>
+                    <Badge variant="outline" className="rounded-full capitalize">
+                      {item.type}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <Link
+                      href={`/knowledge-hub/${item.type}/${item.slug}`}
+                      className="font-medium hover:underline"
+                    >
+                      {item.title}
+                    </Link>
+                  </TableCell>
+                  <TableCell className="text-muted-foreground">{item.pillar}</TableCell>
+                  <TableCell className="text-muted-foreground">{item.date}</TableCell>
+                  <TableCell>
+                    <Badge variant="secondary" className="rounded-full capitalize">
+                      {item.status}
+                    </Badge>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
       )}
     </>
   );

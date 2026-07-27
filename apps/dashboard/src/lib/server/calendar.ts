@@ -33,11 +33,15 @@ function readJson<T>(path: string): T | null {
   }
 }
 
-export function loadTopics(): Topic[] {
-  const data = readJson<{ topics: Topic[] }>(
+export function loadNextTopics(): { topics: Topic[]; generatedAt: string | null } {
+  const data = readJson<{ topics: Topic[]; generated_at?: string }>(
     join(REPO_ROOT, "pipeline", "calendar", "next-topics.json"),
   );
-  return data?.topics ?? [];
+  return { topics: data?.topics ?? [], generatedAt: data?.generated_at ?? null };
+}
+
+export function loadTopics(): Topic[] {
+  return loadNextTopics().topics;
 }
 
 export function loadSchedule(): Schedule | null {
