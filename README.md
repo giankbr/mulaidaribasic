@@ -4,7 +4,17 @@ Personal brand content pipeline untuk [@mulaidaribasic](https://www.tiktok.com/@
 
 Format native **TikTok 9:16** (1080×1920) — video reels + photo carousel.
 
-## Quick start
+## Dashboard (recommended)
+
+Jalankan semua pipeline lewat UI, tanpa CLI:
+
+```bash
+cd dashboard && npm install && npm run dev
+```
+
+Buka http://localhost:3000 — ketik topik di AI Assistant / Create Carousel / Content Pipeline, dashboard yang jalanin `generate → render → upload` di scripts/. Lihat [dashboard/README.md](dashboard/README.md).
+
+## Quick start (CLI)
 
 ```bash
 cp .env.example .env
