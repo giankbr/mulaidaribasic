@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <aside
           className={cn(
             "hidden shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 ease-out md:flex",
-            collapsed ? "w-[68px]" : "w-[260px]",
+            collapsed ? "w-[64px]" : "w-[248px]",
           )}
         >
           <AppSidebar collapsed={collapsed} onNavigate={() => setMobileOpen(false)} />
