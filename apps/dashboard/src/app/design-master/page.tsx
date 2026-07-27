@@ -15,7 +15,7 @@ export default function DesignMasterPage() {
     <>
       <PageHeader
         title="Design Master"
-        description="Layout & timing template reel/carousel. Edit visual langsung di Remotion Studio — halaman ini referensi read-only."
+        description="Layout & timing template reel/carousel. Edit visual langsung di Remotion Studio. Halaman ini referensi read-only."
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -29,7 +29,7 @@ export default function DesignMasterPage() {
                 <div>
                   <p className="text-sm font-medium">{c.id}</p>
                   <p className="text-xs text-muted-foreground">
-                    {c.width}×{c.height} · {c.fps}fps
+                    {c.width}x{c.height} · {c.fps}fps
                   </p>
                 </div>
                 <Badge variant="outline">{c.aspectRatio}</Badge>
@@ -52,7 +52,7 @@ export default function DesignMasterPage() {
                   <div key={s.id} className="flex items-center justify-between text-sm">
                     <span className="font-medium capitalize">{s.id}</span>
                     <span className="text-muted-foreground">
-                      {framesToSec(s.fromFrame)}s – {framesToSec(s.fromFrame + s.durationFrames)}s
+                      {framesToSec(s.fromFrame)}s - {framesToSec(s.fromFrame + s.durationFrames)}s
                       <span className="ml-1.5 text-xs">({s.durationFrames}f)</span>
                     </span>
                   </div>

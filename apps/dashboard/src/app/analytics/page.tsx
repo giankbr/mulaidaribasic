@@ -38,7 +38,7 @@ export default function AnalyticsPage() {
     <>
       <PageHeader
         title="Analytics"
-        description="Statistik produksi konten — belum ada data performa TikTok (views/engagement), karena upload-post belum kirim balik metrik ke pipeline."
+        description="Statistik produksi konten. Belum ada data performa TikTok (views/engagement), karena upload-post belum kirim balik metrik ke pipeline."
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">

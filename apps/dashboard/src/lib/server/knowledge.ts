@@ -42,8 +42,8 @@ function parseFile(type: KnowledgeType, dir: string, filename: string): Knowledg
     filename,
     title: titleFrom(md, filename),
     date: field(md, "Date") || slug.slice(0, 10),
-    pillar: field(md, "Pillar") || "—",
-    status: field(md, "Status") || "—",
+    pillar: field(md, "Pillar") || "-",
+    status: field(md, "Status") || "-",
     relPath: `${dir}/${filename}`,
   };
 }

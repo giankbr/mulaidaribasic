@@ -17,11 +17,13 @@ Open http://localhost:3000. Runs from `apps/dashboard/` — must live two levels
 - **AI Assistant** `/assistant` — prompt → reel/carousel/research, with suggestion chips
 - **Content Pipeline** `/pipeline` — launcher + live run status/log
 - **Knowledge Hub** `/knowledge-hub` — index of generated reel scripts + microblog markdown from `content/reels` and `content/microblog`
+- **Idea Vault** `/idea-vault` — save/tag ideas (`data/ideas.json`), one-click trigger straight into the pipeline
+- **Prompt Library** `/prompt-library` — save/copy reusable prompt snippets (`data/prompts.json`)
+- **Asset Manager** `/asset-manager` — browse rendered reels (`data/output/reels`) and carousels (`data/output/microblog`) with inline preview
+- **Brand Studio** `/brand-studio` — read-only brand tokens (colors, handle, dimensions) parsed from `apps/remotion/src/lib/constants.ts`
+- **Design Master** `/design-master` — read-only composition + scene-timing reference, parsed from the same constants file
+- **Analytics** `/analytics` — production stats (run success rate, content per pillar) from real run/content data; no TikTok view/engagement metrics since nothing polls Upload-Post for that yet
 - **History** `/history` — past runs
 - **Settings** `/settings` — edit `pipeline/config/schedule.json`, view `.env` key status (read-only)
 
 Run logs persist to `../../data/output/dashboard-runs.json`.
-
-## Not wired yet (placeholder pages)
-
-Idea Vault, Prompt Library, Asset Manager, Brand Studio, Design Master, Analytics — no backing script/data source in the pipeline repo yet.

@@ -14,7 +14,7 @@ export default function AssistantPage() {
     <>
       <PageHeader
         title="AI Assistant"
-        description="Ketik topik yang mau dibuat — assistant jalanin generate, render, sampai upload. Gak perlu buka terminal."
+        description="Ketik topik yang mau dibuat. Assistant jalanin generate, render, sampai upload. Gak perlu buka terminal."
       />
 
       {topics.length > 0 && (
@@ -22,7 +22,7 @@ export default function AssistantPage() {
           <CardContent className="flex flex-wrap items-center gap-2 pt-6">
             <span className="flex items-center gap-1 text-xs font-medium text-muted-foreground">
               <Sparkles className="size-3.5" />
-              Ide dari research — klik buat langsung jalanin:
+              Ide dari research. Klik buat langsung jalanin:
             </span>
             {topics.map((t) => (
               <TopicChip key={t.topic} topic={t.topic} format={t.suggested_format} />

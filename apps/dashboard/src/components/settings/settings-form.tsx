@@ -76,7 +76,7 @@ export function SettingsForm({
             </div>
           ))}
           <p className="pt-2 text-xs text-muted-foreground">
-            Edit langsung di file <code>.env</code> di root repo — tidak diedit lewat dashboard.
+            Edit langsung di file <code>.env</code> di root repo. Tidak diedit lewat dashboard.
           </p>
         </CardContent>
       </Card>

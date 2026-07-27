@@ -21,7 +21,7 @@ export default function KnowledgeHubPage() {
     <>
       <PageHeader
         title="Knowledge Hub"
-        description="Referensi materi & sumber untuk konten edukasi IT — index dari content/reels dan content/microblog."
+        description="Referensi materi & sumber untuk konten edukasi IT. Index dari content/reels dan content/microblog."
       />
 
       <div className="mb-4 flex flex-wrap gap-2 text-sm text-muted-foreground">

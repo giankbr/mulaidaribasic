@@ -20,7 +20,7 @@ export default function AssetManagerPage() {
     <>
       <PageHeader
         title="Asset Manager"
-        description="Browse hasil render — reel (.mp4) dan microblog carousel."
+        description="Browse hasil render: reel (.mp4) dan microblog carousel."
       />
 
       <div className="space-y-8">

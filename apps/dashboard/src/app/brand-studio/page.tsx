@@ -9,7 +9,7 @@ export default function BrandStudioPage() {
     <>
       <PageHeader
         title="Brand Studio"
-        description="Referensi warna, font, dan identitas brand @mulaidaribasic — sumber: apps/remotion/src/lib/constants.ts (read-only)."
+        description="Referensi warna, font, dan identitas brand @mulaidaribasic. Sumber: apps/remotion/src/lib/constants.ts (read-only)."
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -46,20 +46,20 @@ export default function BrandStudioPage() {
           <CardContent className="space-y-3 text-sm">
             <div>
               <p className="text-xs text-muted-foreground">Handle</p>
-              <p className="font-medium">{tokens.handle ?? "—"}</p>
+              <p className="font-medium">{tokens.handle ?? "-"}</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Tagline</p>
-              <p className="font-medium">{tokens.tagline ?? "—"}</p>
+              <p className="font-medium">{tokens.tagline ?? "-"}</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Website</p>
-              <p className="font-medium">{tokens.website ?? "—"}</p>
+              <p className="font-medium">{tokens.website ?? "-"}</p>
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Reel dimensions</p>
               <p className="font-medium">
-                {tokens.feedWidth && tokens.feedHeight ? `${tokens.feedWidth}×${tokens.feedHeight}` : "—"}
+                {tokens.feedWidth && tokens.feedHeight ? `${tokens.feedWidth}x${tokens.feedHeight}` : "-"}
               </p>
             </div>
             <div>

@@ -20,7 +20,7 @@ function formatTime(iso: string) {
 }
 
 function duration(run: RunRecord) {
-  if (!run.finishedAt) return "—";
+  if (!run.finishedAt) return "-";
   const ms = new Date(run.finishedAt).getTime() - new Date(run.startedAt).getTime();
   return `${Math.round(ms / 1000)}s`;
 }

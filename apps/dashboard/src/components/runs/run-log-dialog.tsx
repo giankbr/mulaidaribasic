@@ -38,7 +38,7 @@ export function RunLogDialog({ run }: { run: RunRecord }) {
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle>
-            {live.type} — {live.topic}
+            {live.type}: {live.topic}
           </DialogTitle>
         </DialogHeader>
         <ScrollArea className="h-96 w-full rounded-md border bg-muted/30 p-3">

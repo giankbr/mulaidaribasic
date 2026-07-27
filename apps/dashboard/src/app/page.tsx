@@ -26,7 +26,7 @@ export default function DashboardPage() {
     <>
       <PageHeader
         title="Dashboard"
-        description="Overview pipeline @mulaidaribasic — semua by prompting, tanpa CLI."
+        description="Overview pipeline @mulaidaribasic. Semua by prompting, tanpa CLI."
       />
 
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
