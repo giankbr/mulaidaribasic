@@ -51,7 +51,8 @@
 }
 
 /*
- * Prody layout language + Virgian brand blue (#0D8ABC from virgian.tech).
+ * Prody layout language + Virgian brand blue from landing CTA
+ * (virgian.tech: bg-blue-600 / dark:bg-blue-500).
  * Coral reserved for destructive / error chart series only.
  */
 :root {
@@ -61,21 +62,21 @@
   --card-foreground: #1a1a1a;
   --popover: #ffffff;
   --popover-foreground: #1a1a1a;
-  --primary: #0d8abc;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #e8f4f8;
-  --secondary-foreground: #0a6a8f;
+  --secondary: #eff6ff;
+  --secondary-foreground: #1d4ed8;
   --muted: #f0f0ed;
   --muted-foreground: #8a8a85;
-  --accent: #e8f4f8;
-  --accent-foreground: #0a6a8f;
+  --accent: #eff6ff;
+  --accent-foreground: #1d4ed8;
   --destructive: #e4574b;
   --success: #1f9d55;
   --success-foreground: #ffffff;
   --border: #e5e5e2;
   --input: #e5e5e2;
-  --ring: #0d8abc;
-  --chart-1: #0d8abc;
+  --ring: #2563eb;
+  --chart-1: #2563eb;
   --chart-2: #e4574b;
   --chart-3: #1e6e7a;
   --chart-4: #d97706;
@@ -83,12 +84,12 @@
   --radius: 1.125rem;
   --sidebar: #fafaf8;
   --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #0d8abc;
+  --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #efefec;
   --sidebar-accent-foreground: #1a1a1a;
   --sidebar-border: #ededea;
-  --sidebar-ring: #0d8abc;
+  --sidebar-ring: #2563eb;
 }
 
 .dark {
@@ -98,33 +99,33 @@
   --card-foreground: #f5f5f2;
   --popover: #1c1c19;
   --popover-foreground: #f5f5f2;
-  --primary: #3db4e0;
+  --primary: #3b82f6;
   --primary-foreground: #ffffff;
-  --secondary: #1a2e36;
-  --secondary-foreground: #b3d4fc;
+  --secondary: #1e293b;
+  --secondary-foreground: #93c5fd;
   --muted: #262622;
   --muted-foreground: #a3a39c;
-  --accent: #1a2e36;
-  --accent-foreground: #b3d4fc;
+  --accent: #1e293b;
+  --accent-foreground: #93c5fd;
   --destructive: #f07164;
   --success: #34d399;
   --success-foreground: #121210;
   --border: #ffffff14;
   --input: #ffffff1a;
-  --ring: #3db4e0;
-  --chart-1: #3db4e0;
+  --ring: #3b82f6;
+  --chart-1: #3b82f6;
   --chart-2: #f07164;
   --chart-3: #5eead4;
   --chart-4: #fbbf24;
   --chart-5: #78716c;
   --sidebar: #161613;
   --sidebar-foreground: #f5f5f2;
-  --sidebar-primary: #3db4e0;
+  --sidebar-primary: #3b82f6;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #262622;
   --sidebar-accent-foreground: #f5f5f2;
   --sidebar-border: #ffffff12;
-  --sidebar-ring: #3db4e0;
+  --sidebar-ring: #3b82f6;
 }
 
 @layer base {

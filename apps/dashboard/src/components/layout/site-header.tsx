@@ -6,6 +6,7 @@ import { ChevronRight, PanelLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useShell } from "@/components/layout/app-shell";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const LABELS: Record<string, string> = {
   "": "Dashboard",
@@ -30,7 +31,8 @@ function crumbLabel(segment: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { setMobileOpen } = useShell();
+  const isMobile = useIsMobile();
+  const { setMobileOpen, toggleCollapsed, collapsed } = useShell();
   const segments = pathname.split("/").filter(Boolean);
 
   const crumbs =
@@ -49,9 +51,8 @@ export function SiteHeader() {
       <Button
         variant="ghost"
         size="icon-sm"
-        className="md:hidden"
-        onClick={() => setMobileOpen(true)}
-        aria-label="Open menu"
+        onClick={() => (isMobile ? setMobileOpen(true) : toggleCollapsed())}
+        aria-label={isMobile ? "Open menu" : collapsed ? "Expand sidebar" : "Collapse sidebar"}
       >
         <PanelLeft />
       </Button>
