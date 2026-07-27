@@ -1,4 +1,4 @@
-# Mulai Dari Basic — Content Pipeline
+# Mulai Dari Basic - Content Pipeline
 
 Personal brand content pipeline untuk [@mulaidaribasic](https://www.tiktok.com/@mulaidaribasic).
 
