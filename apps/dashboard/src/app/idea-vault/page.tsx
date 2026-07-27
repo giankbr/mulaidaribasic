@@ -1,13 +1,14 @@
-import { ComingSoon } from "@/components/shared/coming-soon";
-import { Lightbulb } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
+import { IdeaBoard } from "@/components/ideas/idea-board";
+import { listIdeas } from "@/lib/server/ideas";
 
 export default function IdeaVaultPage() {
+  const ideas = listIdeas();
+
   return (
-    <ComingSoon
-      title="Idea Vault"
-      description="Simpan dan tag ide konten sebelum masuk ke calendar."
-      icon={Lightbulb}
-      note="Idea Vault belum terhubung ke pipeline. Untuk sekarang, ide baru muncul lewat Content Calendar (hasil Research)."
-    />
+    <>
+      <PageHeader title="Idea Vault" description="Simpan dan tag ide konten sebelum masuk ke calendar." />
+      <IdeaBoard initialIdeas={ideas} />
+    </>
   );
 }

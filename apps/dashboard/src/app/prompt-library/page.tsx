@@ -1,13 +1,17 @@
-import { ComingSoon } from "@/components/shared/coming-soon";
-import { Bookmark } from "lucide-react";
+import { PageHeader } from "@/components/layout/page-header";
+import { PromptBoard } from "@/components/prompts/prompt-board";
+import { listPrompts } from "@/lib/server/prompts";
 
 export default function PromptLibraryPage() {
+  const prompts = listPrompts();
+
   return (
-    <ComingSoon
-      title="Prompt Library"
-      description="Simpan template prompt yang sering dipakai untuk generate script/microblog."
-      icon={Bookmark}
-      note="Prompt Library belum terhubung ke pipeline. Rencana: simpan preset topic/pillar yang sering dipakai di AI Assistant."
-    />
+    <>
+      <PageHeader
+        title="Prompt Library"
+        description="Simpan template prompt yang sering dipakai untuk generate script/microblog."
+      />
+      <PromptBoard initialPrompts={prompts} />
+    </>
   );
 }

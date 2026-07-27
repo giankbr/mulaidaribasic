@@ -31,7 +31,6 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 
 const WORKSPACE = [
   { title: "Dashboard", url: "/", icon: LayoutGrid },
@@ -67,7 +66,11 @@ function NavGroup({ label, items, pathname }: { label: string; items: typeof WOR
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.url}>
-              <SidebarMenuButton isActive={pathname === item.url} render={<Link href={item.url} />}>
+              <SidebarMenuButton
+                isActive={pathname === item.url}
+                tooltip={item.title}
+                render={<Link href={item.url} />}
+              >
                 <item.icon />
                 <span>{item.title}</span>
               </SidebarMenuButton>
@@ -84,18 +87,19 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <div className="flex items-center gap-2 px-2 py-1.5">
+      <SidebarHeader className="h-14 flex-row items-center border-b group-data-[collapsible=icon]:justify-center">
+        <Link
+          href="/"
+          className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden group-data-[collapsible=icon]:flex-none"
+        >
           <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <Sparkles className="size-4" />
           </div>
-          <div className="flex items-center gap-1.5 overflow-hidden group-data-[collapsible=icon]:hidden">
+          <div className="grid min-w-0 flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
             <span className="truncate font-semibold">MDB Studio</span>
-            <Badge variant="secondary" className="h-4 px-1 text-[10px] leading-none">
-              AI
-            </Badge>
+            <span className="truncate text-xs text-muted-foreground">AI pipeline</span>
           </div>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <NavGroup label="Workspace" items={WORKSPACE} pathname={pathname} />
@@ -103,16 +107,14 @@ export function AppSidebar() {
         <NavGroup label="Studio" items={STUDIO} pathname={pathname} />
         <NavGroup label="System" items={SYSTEM} pathname={pathname} />
       </SidebarContent>
-      <SidebarFooter>
-        <div className="space-y-3 px-2 py-2 group-data-[collapsible=icon]:hidden">
-          <div className="flex items-center gap-2">
-            <Avatar className="size-7">
-              <AvatarFallback className="bg-primary/10 text-primary text-xs">M</AvatarFallback>
-            </Avatar>
-            <div className="overflow-hidden">
-              <p className="truncate text-sm font-medium leading-tight">@mulaidaribasic</p>
-              <p className="truncate text-xs text-muted-foreground leading-tight">Local pipeline</p>
-            </div>
+      <SidebarFooter className="border-t group-data-[collapsible=icon]:hidden">
+        <div className="flex items-center gap-2 px-2 py-1.5">
+          <Avatar className="size-7">
+            <AvatarFallback className="bg-primary/10 text-primary text-xs">M</AvatarFallback>
+          </Avatar>
+          <div className="overflow-hidden">
+            <p className="truncate text-sm font-medium leading-tight">@mulaidaribasic</p>
+            <p className="truncate text-xs text-muted-foreground leading-tight">Local pipeline</p>
           </div>
         </div>
       </SidebarFooter>
