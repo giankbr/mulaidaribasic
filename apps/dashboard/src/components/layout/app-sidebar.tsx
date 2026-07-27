@@ -94,18 +94,18 @@ function NavLink({
       onClick={onNavigate}
       title={collapsed ? item.title : undefined}
       className={cn(
-        "group/nav relative flex h-9 items-center gap-2.5 rounded-lg text-[13px] transition-[background-color,color,transform] duration-150",
+        "group/nav relative flex h-9 items-center gap-2.5 rounded-xl border text-[13px] transition-[background-color,color,box-shadow,border-color] duration-150",
         collapsed ? "justify-center px-0" : "px-2.5",
         active
-          ? "bg-foreground/[0.06] font-semibold text-foreground dark:bg-white/[0.08]"
-          : "font-medium text-muted-foreground hover:bg-foreground/[0.04] hover:text-foreground dark:hover:bg-white/[0.05]",
+          ? "border-border/90 bg-card font-semibold text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#2a2a27] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]"
+          : "border-transparent font-medium text-muted-foreground hover:border-border/80 hover:bg-card hover:text-foreground hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:hover:border-white/10 dark:hover:bg-[#2a2a27] dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]",
       )}
     >
-      {active && !collapsed && (
-        <span className="absolute top-1/2 left-0 h-4 w-[2px] -translate-y-1/2 rounded-full bg-primary" />
-      )}
       <item.icon
-        className={cn("size-[18px] shrink-0 transition-opacity", active ? "opacity-100" : "opacity-70 group-hover/nav:opacity-100")}
+        className={cn(
+          "size-[18px] shrink-0 transition-opacity",
+          active ? "opacity-100" : "opacity-70 group-hover/nav:opacity-100",
+        )}
         strokeWidth={active ? 2 : 1.6}
       />
       {!collapsed && <span className="flex-1 truncate">{item.title}</span>}
@@ -239,7 +239,7 @@ export function AppSidebar({
           onClick={onNavigate}
           title={collapsed ? "@mulaidaribasic" : undefined}
           className={cn(
-            "flex items-center gap-2.5 rounded-xl transition-colors hover:bg-foreground/[0.04] dark:hover:bg-white/[0.05]",
+            "flex items-center gap-2.5 rounded-xl border border-transparent transition-[background-color,box-shadow,border-color] duration-150 hover:border-border/80 hover:bg-card hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:hover:border-white/10 dark:hover:bg-[#2a2a27] dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]",
             collapsed ? "justify-center p-1.5" : "px-2 py-2",
           )}
         >

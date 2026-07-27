@@ -222,11 +222,7 @@ export function RunsPanel({
             </Button>
 
             {showLauncher && (
-              <Button
-                size="sm"
-                className="ml-1"
-                onClick={() => setLauncherOpen((v) => !v)}
-              >
+              <Button className="ml-1" onClick={() => setLauncherOpen((v) => !v)}>
                 <Plus data-icon="inline-start" />
                 Jalankan
               </Button>

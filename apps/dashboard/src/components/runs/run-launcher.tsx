@@ -112,7 +112,7 @@ export function RunLauncher({
             onChange={(e) => setTopic(e.target.value)}
             placeholder={TOPIC_PLACEHOLDER[type]}
             onKeyDown={(e) => e.key === "Enter" && submit()}
-            className="h-10"
+            className="h-9"
           />
         </div>
         {type !== "research" && (
@@ -126,7 +126,7 @@ export function RunLauncher({
             Queue upload
           </label>
         )}
-        <Button onClick={submit} disabled={loading} className="h-10 active:scale-[0.97]">
+        <Button onClick={submit} disabled={loading}>
           {loading ? <Loader2 className="size-4 animate-spin" /> : <Play className="size-4" />}
           Jalankan
         </Button>
