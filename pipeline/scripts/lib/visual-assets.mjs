@@ -1,6 +1,12 @@
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { buildImagePrompt, generateGeminiImage } from "./gemini-image.mjs";
+import {
+  buildImagePrompt,
+  generateImage,
+  resolveImageApiKey,
+  resolveImageProvider,
+  toVisualMetaphor,
+} from "./image-provider.mjs";
 import { loadEnv, ROOT } from "./env.mjs";
 
 const ASSET_ROOT = join(ROOT, "data", "assets", "generated");
@@ -24,22 +30,19 @@ export function syncAssetToPublic(slug, filename) {
   return publicRel(slug, filename);
 }
 
-async function ensureOne({ apiKey, slug, filename, description, force }) {
+async function ensureOne({ apiKey, slug, filename, metaphor, force, aspectRatio }) {
   const out = assetPath(slug, filename);
   if (!force && existsSync(out)) {
     console.log(`  ✓ cached ${slug}/${filename}`);
     return syncAssetToPublic(slug, filename);
   }
 
-  const prompt = buildImagePrompt(description);
+  const prompt = buildImagePrompt(metaphor);
   console.log(`  → generating ${slug}/${filename}`);
-  await generateGeminiImage(apiKey, prompt, out);
+  console.log(`    metaphor: ${metaphor.slice(0, 90)}…`);
+  await generateImage(apiKey, prompt, out, { aspectRatio });
   console.log(`  ✓ saved data/assets/generated/${slug}/${filename}`);
   return syncAssetToPublic(slug, filename);
-}
-
-function sceneDescription(title, body) {
-  return [title, body].filter(Boolean).join(". ").slice(0, 280);
 }
 
 /**
@@ -48,34 +51,63 @@ function sceneDescription(title, body) {
  */
 export async function ensureReelVisuals(slug, parsed, { force = false } = {}) {
   loadEnv();
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey.startsWith("your-")) {
-    console.warn("⚠ GEMINI_API_KEY missing — using SVG fallback visuals");
+  const provider = resolveImageProvider();
+  const apiKey = resolveImageApiKey(provider);
+  if (!apiKey) {
+    console.warn(
+      `⚠ ${provider === "kie" ? "KIE_API_KEY" : "GEMINI_API_KEY"} missing — using SVG fallback visuals`
+    );
     return {};
   }
 
   const scenes = [
-    { key: "hook", file: "hook.png", desc: sceneDescription(parsed.hook, parsed.hookSubtitle) },
-    { key: "p1", file: "p1.png", desc: sceneDescription(parsed.points[0]?.title, parsed.points[0]?.body) },
-    { key: "p2", file: "p2.png", desc: sceneDescription(parsed.points[1]?.title, parsed.points[1]?.body) },
-    { key: "p3", file: "p3.png", desc: sceneDescription(parsed.points[2]?.title, parsed.points[2]?.body) },
+    {
+      key: "hook",
+      file: "hook.png",
+      metaphor: toVisualMetaphor({ headline: parsed.hook, subtitle: parsed.hookSubtitle }),
+    },
+    {
+      key: "p1",
+      file: "p1.png",
+      metaphor: toVisualMetaphor({
+        headline: parsed.points[0]?.title,
+        subtitle: parsed.points[0]?.body,
+      }),
+    },
+    {
+      key: "p2",
+      file: "p2.png",
+      metaphor: toVisualMetaphor({
+        headline: parsed.points[1]?.title,
+        subtitle: parsed.points[1]?.body,
+      }),
+    },
+    {
+      key: "p3",
+      file: "p3.png",
+      metaphor: toVisualMetaphor({
+        headline: parsed.points[2]?.title,
+        subtitle: parsed.points[2]?.body,
+      }),
+    },
   ];
 
-  console.log(`→ Gemini visuals for reel: ${slug}`);
+  console.log(`→ ${provider} visuals for reel: ${slug}`);
   const visualAssets = {};
 
   for (const scene of scenes) {
-    if (!scene.desc) continue;
+    if (!scene.metaphor) continue;
     try {
       const rel = await ensureOne({
         apiKey,
         slug,
         filename: scene.file,
-        description: scene.desc,
+        metaphor: scene.metaphor,
         force,
+        aspectRatio: "9:16",
       });
       if (rel) visualAssets[scene.key] = rel;
-      await new Promise((r) => setTimeout(r, 1500));
+      await new Promise((r) => setTimeout(r, provider === "kie" ? 500 : 1500));
     } catch (err) {
       console.warn(`  ⚠ ${scene.file} failed: ${err.message}`);
     }
@@ -89,26 +121,43 @@ export async function ensureReelVisuals(slug, parsed, { force = false } = {}) {
  */
 export async function ensureMicroblogVisuals(slug, slides, { force = false } = {}) {
   loadEnv();
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey || apiKey.startsWith("your-")) {
-    console.warn("⚠ GEMINI_API_KEY missing — using SVG fallback visuals");
+  const provider = resolveImageProvider();
+  const apiKey = resolveImageApiKey(provider);
+  if (!apiKey) {
+    console.warn(
+      `⚠ ${provider === "kie" ? "KIE_API_KEY" : "GEMINI_API_KEY"} missing — using SVG fallback visuals`
+    );
     return {};
   }
 
-  console.log(`→ Gemini visuals for microblog: ${slug}`);
+  console.log(`→ ${provider} visuals for microblog: ${slug}`);
   const slideAssets = {};
 
   for (const slide of slides) {
-    if (slide.variant === "cta" && slide.visual === "none") continue;
+    if (slide.variant === "cta" && (slide.visual === "none" || !slide.visual)) continue;
+    if (slide.visual === "none") continue;
 
     const num = String(slide.slideIndex).padStart(2, "0");
     const filename = `slide-${num}.png`;
-    const desc = sceneDescription(slide.headline, slide.subtitle);
+    const metaphor =
+      slide.visualPrompt ||
+      toVisualMetaphor({
+        headline: slide.headline,
+        subtitle: slide.subtitle,
+        visual: slide.visual,
+      });
 
     try {
-      const rel = await ensureOne({ apiKey, slug, filename, description: desc, force });
+      const rel = await ensureOne({
+        apiKey,
+        slug,
+        filename,
+        metaphor,
+        force,
+        aspectRatio: "16:9",
+      });
       if (rel) slideAssets[slide.slideIndex] = rel;
-      await new Promise((r) => setTimeout(r, 1500));
+      await new Promise((r) => setTimeout(r, provider === "kie" ? 500 : 1500));
     } catch (err) {
       console.warn(`  ⚠ slide-${num} failed: ${err.message}`);
     }

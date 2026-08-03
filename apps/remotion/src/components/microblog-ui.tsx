@@ -32,9 +32,10 @@ export const Headline: React.FC<{
   maxWidth?: number;
 }> = ({ headline, size, cover, align = "left", maxWidth }) => {
   const lines = headline.split("|").map((l) => l.trim()).filter(Boolean);
+  const singleLine = lines.length === 1;
 
   return (
-    <div style={{ maxWidth: maxWidth ?? (cover ? 960 : 900), textAlign: align }}>
+    <div style={{ maxWidth: maxWidth ?? (cover ? 960 : 900), textAlign: align, width: "100%" }}>
       {lines.map((line, li) => (
         <div
           key={li}
@@ -42,10 +43,12 @@ export const Headline: React.FC<{
             fontFamily: headingFont,
             fontSize: size,
             fontWeight: cover ? 700 : 800,
-            lineHeight: cover ? 1.03 : 1.08,
+            lineHeight: cover ? 1.05 : 1.08,
             letterSpacing: cover ? "-0.043em" : "-0.035em",
             color: BRAND.text,
             marginBottom: li < lines.length - 1 ? (cover ? 10 : 8) : 0,
+            whiteSpace: singleLine ? "nowrap" : "normal",
+            overflow: singleLine ? "visible" : undefined,
           }}
         >
           {parseAccentParts(line).map((part, i) => (
@@ -400,7 +403,7 @@ export const VisualFrame: React.FC<{
       background: `linear-gradient(165deg, ${BRAND.surface} 0%, ${BRAND.primaryLight} 100%)`,
       boxShadow: "0 12px 32px rgba(59,130,246,0.12), 0 1px 0 rgba(255,255,255,0.9) inset",
       overflow: "hidden",
-      padding: "16px 18px",
+      padding: 8,
     }}
   >
     {children}

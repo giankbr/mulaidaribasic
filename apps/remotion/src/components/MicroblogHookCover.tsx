@@ -202,12 +202,12 @@ const CenterCover: React.FC<HookCoverProps> = (props) => {
             {eyebrow}
           </span>
         </div>
-        <Headline headline={headline} size={68} cover maxWidth={1020} />
+        <Headline headline={headline} size={48} cover maxWidth={980} />
         {subtitle ? <Subtitle text={subtitle} size="sm" dense /> : null}
         {hasDetails ? <DetailList items={details!} compact /> : null}
       </div>
       <div style={{ width: "100%", marginTop: 16, flexShrink: 0 }}>
-        <VisualFrame height={450}>
+        <VisualFrame height={400}>
           <div style={{ position: "relative", height: "100%", width: "100%" }}>
             <MicroblogVisual
               slideIndex={slideIndex}

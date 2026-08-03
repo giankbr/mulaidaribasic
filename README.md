@@ -37,7 +37,7 @@ Buka http://localhost:3000 — ketik topik di AI Assistant / Create Carousel / C
 
 ```bash
 cp .env.example .env
-# Isi ZAI_CODING_API_KEY (GEMINI_API_KEY opsional — render default pakai SVG)
+# Isi ZAI_CODING_API_KEY + KIE_API_KEY (AI image opsional — render default pakai SVG)
 
 cd apps/remotion && npm install && cd ../..
 
@@ -53,10 +53,10 @@ npm run generate:microblog -- "Git basic 3 command wajib pemula"
 # Render microblog
 npm run render:microblog -- content/microblog/2026-07-07-git-basic-3-command-wajib-pemula.md
 
-# Render dengan AI image (opsional, butuh GEMINI_API_KEY + billing)
+# Render dengan AI image (opsional, butuh KIE_API_KEY — docs: https://docs.kie.ai/)
 npm run render:reel -- content/reels/xxx.md --ai
 
-# Generate ilustrasi manual (Gemini)
+# Generate ilustrasi manual (KIE default; set IMAGE_PROVIDER=gemini untuk Gemini)
 npm run generate:asset -- "Git branches minimalist illustration"
 
 # Preview

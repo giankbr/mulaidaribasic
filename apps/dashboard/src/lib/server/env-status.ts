@@ -4,7 +4,9 @@ import { REPO_ROOT } from "./paths";
 
 export const ENV_KEYS = [
   "ZAI_CODING_API_KEY",
+  "KIE_API_KEY",
   "GEMINI_API_KEY",
+  "IMAGE_PROVIDER",
   "UPLOAD_POST_API_KEY",
   "UPLOAD_POST_PROFILE",
   "APIFY_API_TOKEN",

@@ -52,6 +52,7 @@ export function parseMicroblog(md) {
     const coverRaw = block.match(/\*\*Cover:\*\*\s*(\w+)/i)?.[1]?.toLowerCase();
     const coverLayout = COVER_LAYOUTS.has(coverRaw) ? coverRaw : undefined;
     const assetRaw = block.match(/\*\*Asset:\*\*\s*(.+)/i)?.[1]?.trim();
+    const visualPrompt = block.match(/\*\*VisualPrompt:\*\*\s*(.+)/i)?.[1]?.trim();
     const details = parseListBlock(block, "Detail");
     const codeLines = parseListBlock(block, "Code");
 
@@ -64,6 +65,7 @@ export function parseMicroblog(md) {
       ...(subtitle ? { subtitle } : {}),
       ...(details.length ? { details } : {}),
       ...(visual ? { visual } : {}),
+      ...(visualPrompt ? { visualPrompt } : {}),
       ...(isHook && coverLayout ? { coverLayout } : {}),
       ...(codeLines.length ? { codeLines } : {}),
       ...(isCta && ctaLabel ? { ctaLabel } : {}),

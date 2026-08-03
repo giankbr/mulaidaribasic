@@ -2,19 +2,15 @@
  * Generate a PNG illustration via Gemini image API.
  */
 
+import { buildImagePrompt } from "./image-prompt.mjs";
+
+export { buildImagePrompt };
+
 const MODELS = [
   "gemini-2.5-flash-image",
   "gemini-3.1-flash-image",
   "gemini-3.1-flash-lite-image",
 ];
-
-export function buildImagePrompt(sceneDescription) {
-  return [
-    `Minimalist flat editorial illustration for IT education: ${sceneDescription}.`,
-    "Soft light blue (#DBEAFE) and white palette, clean educational style for Indonesian beginners,",
-    "watercolor-soft edges, abstract metaphor, no text, no letters, no words, light background.",
-  ].join(" ");
-}
 
 export async function generateGeminiImage(apiKey, prompt, outPath, { model, aspectRatio = "9:16" } = {}) {
   const models = model ? [model] : MODELS;

@@ -59,6 +59,7 @@ export const MicroblogVisual: React.FC<Props> = ({
   const floatY = useFloat(slideIndex * 11, variant === "hook" ? 4 : 6);
   const isHero = emphasis === "hero";
   const baseScale = 1;
+  const motionY = assetPath ? 0 : floatY * 0.35;
 
   return (
     <div
@@ -70,7 +71,7 @@ export const MicroblogVisual: React.FC<Props> = ({
         justifyContent: "center",
         pointerEvents: "none",
         opacity: enter,
-        transform: `translateY(${floatY * 0.35}px) scale(${baseScale})`,
+        transform: `translateY(${motionY}px) scale(${baseScale})`,
       }}
     >
       <div
@@ -78,9 +79,6 @@ export const MicroblogVisual: React.FC<Props> = ({
           position: "relative",
           width: "100%",
           height: "100%",
-          borderRadius: assetPath ? 18 : undefined,
-          overflow: assetPath ? "hidden" : undefined,
-          border: assetPath ? `1px solid ${BRAND.border}` : undefined,
         }}
       >
         {assetPath ? (
