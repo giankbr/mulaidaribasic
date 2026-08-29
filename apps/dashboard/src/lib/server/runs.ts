@@ -4,6 +4,9 @@ import { randomUUID } from "node:crypto";
 import { RUNS_LOG_PATH } from "./paths";
 import type { RunRecord, RunType } from "@/types/run";
 
+const pendingLogs = new Map<string, string>();
+const flushTimers = new Map<string, ReturnType<typeof setTimeout>>();
+
 function readAll(): RunRecord[] {
   if (!existsSync(RUNS_LOG_PATH)) return [];
   try {
@@ -53,6 +56,22 @@ export function updateRun(id: string, patch: Partial<RunRecord>) {
 }
 
 export function appendLog(id: string, chunk: string) {
+  pendingLogs.set(id, (pendingLogs.get(id) ?? "") + chunk);
+  if (flushTimers.has(id)) return;
+
+  // ponytail: one shared JSON file remains simple; replace with a real store if concurrency grows.
+  flushTimers.set(id, setTimeout(() => flushRunLog(id), 250));
+}
+
+export function flushRunLog(id: string) {
+  const timer = flushTimers.get(id);
+  if (timer) clearTimeout(timer);
+  flushTimers.delete(id);
+
+  const chunk = pendingLogs.get(id);
+  if (!chunk) return;
+  pendingLogs.delete(id);
+
   const runs = readAll();
   const idx = runs.findIndex((r) => r.id === id);
   if (idx === -1) return;

@@ -6,7 +6,7 @@
  *   node pipeline/scripts/render-microblog.mjs content/microblog/2026-07-07-topic.md
  */
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, renameSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
@@ -77,38 +77,57 @@ const slideAssets = useAi
   ? await ensureMicroblogVisuals(slug, slides, { force: forceAi })
   : syncExistingMicroblogVisuals(slug, slides.length);
 
-for (const slide of slides) {
-  const num = String(slide.slideIndex).padStart(2, "0");
-  const outFile = join(outDir, `${num}.png`);
-  const propsPath = join(REMOTION, `.slide-${num}.json`);
-  const props = {
+const propsPath = join(REMOTION, ".microblog-carousel.json");
+const sequenceDir = join(outDir, "frames");
+const props = {
+  slides: slides.map((slide) => ({
     ...slide,
     visualSeed: slug,
     ...(slideAssets[slide.slideIndex] ? { assetPath: slideAssets[slide.slideIndex] } : {}),
-  };
-  writeFileSync(propsPath, JSON.stringify(props));
+  })),
+  visualSeed: slug,
+};
+writeFileSync(propsPath, JSON.stringify(props));
 
-  const result = spawnSync(
-    "npx",
-    [
-      "remotion",
-      "still",
-      "src/index.ts",
-      "MicroblogSlide",
-      outFile,
-      `--props=${propsPath}`,
-      `--scale=${RENDER_SCALE}`,
-      `--frame=${RENDER_FRAME}`,
-    ],
-    { cwd: REMOTION, stdio: "inherit", env: process.env }
-  );
+const firstFrame = RENDER_FRAME;
+const lastFrame = RENDER_FRAME + (slides.length - 1) * 60;
+const result = spawnSync(
+  "npx",
+  [
+    "remotion",
+    "render",
+    "src/index.ts",
+    "MicroblogCarousel",
+    sequenceDir,
+    `--props=${propsPath}`,
+    `--scale=${RENDER_SCALE}`,
+    `--frames=${firstFrame}-${lastFrame}`,
+    "--every-nth-frame=60",
+    "--sequence",
+    "--image-format=png",
+  ],
+  { cwd: REMOTION, stdio: "inherit", env: process.env },
+);
 
-  rmSync(propsPath, { force: true });
+rmSync(propsPath, { force: true });
 
-  if (result.status !== 0) {
-    process.exit(result.status ?? 1);
-  }
+if (result.status !== 0) {
+  rmSync(sequenceDir, { recursive: true, force: true });
+  process.exit(result.status ?? 1);
 }
+
+const frameFiles = readdirSync(sequenceDir).filter((file) => file.endsWith(".png")).sort();
+if (frameFiles.length !== slides.length) {
+  console.error(`Expected ${slides.length} rendered frames, got ${frameFiles.length}`);
+  rmSync(sequenceDir, { recursive: true, force: true });
+  process.exit(1);
+}
+
+frameFiles.forEach((file, index) => {
+  const num = String(index + 1).padStart(2, "0");
+  renameSync(join(sequenceDir, file), join(outDir, `${num}.png`));
+});
+rmSync(sequenceDir, { recursive: true, force: true });
 
 console.log(`✓ Done: ${outDir}/`);
 console.log(`  caption.txt — paste ke TikTok`);

@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { REPO_ROOT } from "./paths";
-import { appendLog, createRun, updateRun } from "./runs";
+import { appendLog, createRun, flushRunLog, updateRun } from "./runs";
 import type { RunType } from "@/types/run";
 
 export function startScriptRun(type: RunType, topic: string | null, scriptArgs: string[]) {
@@ -15,6 +15,7 @@ export function startScriptRun(type: RunType, topic: string | null, scriptArgs: 
   child.stderr.on("data", (chunk) => appendLog(run.id, chunk.toString()));
 
   child.on("close", (code) => {
+    flushRunLog(run.id);
     updateRun(run.id, {
       status: code === 0 ? "success" : "error",
       exitCode: code,
@@ -24,6 +25,7 @@ export function startScriptRun(type: RunType, topic: string | null, scriptArgs: 
 
   child.on("error", (err) => {
     appendLog(run.id, `\n[spawn error] ${err.message}\n`);
+    flushRunLog(run.id);
     updateRun(run.id, { status: "error", finishedAt: new Date().toISOString() });
   });
 
