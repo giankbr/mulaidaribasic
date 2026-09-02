@@ -13,7 +13,7 @@
 **Subtitle:** Baru belajar coding, lo sering ketemu data penuh kurung kurawal. Itu JSON. Gue bedah pelan-pelan biar tiap baca response API nggak langsung pusing.
 **Cover:** center
 **Visual:** code
-**VisualPrompt:** two soft rounded square-bracket shapes facing each other like code braces, blue sticker style with white outline, floating translucent orbs between them, centered composition with padding, not a letter, not a logo, no text
+**VisualPrompt:** realistic hands organizing ivory and sage paper data cards around one translucent emerald sphere, premium editorial photomontage, circle-safe composition, no text
 **Detail:**
 - JSON = format data yang gampang dibaca
 - Muncul terus di API dan config
@@ -22,7 +22,7 @@
 **Headline:** Kayak **kotak** data
 **Subtitle:** Bayangin data kayak isi formulir: nama, umur, status. JSON nulis itu rapi dalam struktur. Manusia masih kebaca, komputer juga gampang proses.
 **Visual:** grid
-**VisualPrompt:** neat stack of three soft rounded rectangular cards overlapping slightly like tidy digital folders, blue and white sticker style, centered, no letters no numbers no text
+**VisualPrompt:** realistic hand opening three nested paper drawers in ivory, sage, and deep emerald, premium editorial still life, circle-safe composition, no text
 **Detail:**
 - Data disusun pakai key dan value
 - Ringan, fleksibel, dan umum dipakai
@@ -35,7 +35,7 @@
 - { "name": "Budi",
 -   "age": 21,
 -   "active": true }
-**VisualPrompt:** small rounded blue chip connected by a soft line to a larger rounded white card, metaphor for label linked to content, sticker style, no letters no numbers no text
+**VisualPrompt:** two realistic hands pairing a small emerald paper token with a larger ivory card that has a matching cutout, premium editorial photomontage, no text
 **Detail:**
 - Key = label data
 - Value = isi datanya
@@ -44,7 +44,7 @@
 **Headline:** Temannya **API** banget
 **Subtitle:** Hampir semua API modern balas data dalam bentuk JSON. Frontend terima, parse, terus tampilin ke layar. Makanya konsep ini wajib buat pemula web.
 **Visual:** api
-**VisualPrompt:** two soft rounded app blocks with glowing blue packets moving along a curved bridge between them, calm educational sticker style, no letters no logos no text
+**VisualPrompt:** two abstract paper terminals connected by an ivory bridge with translucent emerald spheres moving between them, premium editorial still life, no text
 **Detail:**
 - Request bisa kirim JSON
 - Response sering juga JSON
@@ -53,7 +53,7 @@
 **Headline:** Bisa **bersarang** juga
 **Subtitle:** JSON nggak cuma data flat. Bisa nest object di dalam object, atau list (array). Cocok buat profil user, daftar produk, sampai keranjang belanja.
 **Visual:** nodes
-**VisualPrompt:** three nested soft rounded rectangles inside each other like layered trays, blue white palette, sticker style with soft shadow, no letters no numbers no text
+**VisualPrompt:** realistic hand arranging concentric nested paper arches in emerald, sage, and ivory, premium editorial photomontage, no text
 **Detail:**
 - Object = kumpulan key-value
 - Array = daftar item berurutan

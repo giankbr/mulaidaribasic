@@ -1,27 +1,10 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
-import { BRAND } from "../lib/constants";
-import { ReelHookEyebrow, ReelPointBadge, ReelTopTagline, REEL_SCENE_SHELL } from "./reel-ui";
+import { BRAND, BRAND_HANDLE } from "../lib/constants";
+import { EditorialBackdrop, type EditorialTone } from "./BrandBackground";
 import { ReelSceneDecoration } from "./ReelSceneDecoration";
 import { pickReelVisual } from "../lib/reel-visual";
 import { useSceneTransition } from "../lib/reel-motion";
-
-const { padX: REEL_PAD_X, padTop: REEL_PAD_TOP, padBottom: REEL_PAD_BOTTOM } = REEL_SCENE_SHELL;
-const REEL_CARD_MIN_HEIGHT = 960;
-
-export const reelCardStyle: React.CSSProperties = {
-  position: "relative",
-  width: "100%",
-  minHeight: REEL_CARD_MIN_HEIGHT,
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "flex-start",
-  alignItems: "flex-start",
-  borderRadius: 28,
-  border: `1px solid ${BRAND.primarySoft}`,
-  background: `linear-gradient(165deg, ${BRAND.surface} 0%, ${BRAND.primaryLight} 100%)`,
-  boxShadow: "0 20px 48px rgba(59,130,246,0.14), 0 1px 0 rgba(255,255,255,0.9) inset",
-};
 
 type TextSceneProps = {
   eyebrow?: string;
@@ -34,16 +17,14 @@ type TextSceneProps = {
 };
 
 function bodySize(text: string) {
-  const len = text.length;
-  if (len > 160) return 28;
-  if (len > 120) return 30;
+  if (text.length > 160) return 28;
+  if (text.length > 120) return 30;
   return 32;
 }
 
 function headlineSize(text: string, isHook: boolean) {
-  const len = text.length;
-  if (isHook) return len > 56 ? 58 : 66;
-  return len > 64 ? 46 : len > 48 ? 50 : 54;
+  if (isHook) return text.length > 56 ? 62 : 72;
+  return text.length > 64 ? 52 : text.length > 48 ? 57 : 63;
 }
 
 export const TextScene: React.FC<TextSceneProps> = ({
@@ -56,88 +37,143 @@ export const TextScene: React.FC<TextSceneProps> = ({
   enterDelay = 0,
 }) => {
   const { opacity, y, scale } = useSceneTransition(durationInFrames, enterDelay);
-
   const isHook = !step;
-  const titleSize = headlineSize(headline, isHook);
-  const detailSize = body ? bodySize(body) : 32;
+  const index = step ? Number.parseInt(step, 10) || 0 : 0;
+  const tone: EditorialTone = index === 2 ? "dark" : "light";
+  const dark = tone === "dark";
+  const ink = dark ? BRAND.onDark : BRAND.text;
+  const muted = dark ? BRAND.onDarkMuted : BRAND.muted;
+  const accent = dark ? BRAND.cyan : BRAND.primary;
+  const visual = step ? pickReelVisual(headline, body) : "hook";
 
   return (
     <AbsoluteFill>
-      <ReelTopTagline />
+      <EditorialBackdrop tone={tone} index={index} />
 
-      {step ? (
-        <div
-          aria-hidden
-          style={{
-            position: "absolute",
-            top: "12%",
-            right: REEL_PAD_X - 8,
-            fontFamily: "var(--font-heading)",
-            fontSize: 220,
-            fontWeight: 700,
-            lineHeight: 0.85,
-            letterSpacing: "-0.04em",
-            color: "rgba(59,130,246,0.08)",
-            pointerEvents: "none",
-            userSelect: "none",
-          }}
-        >
-          {step}
-        </div>
-      ) : null}
+      <div
+        style={{
+          position: "absolute",
+          top: 48,
+          left: 54,
+          right: 54,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          zIndex: 3,
+          color: ink,
+        }}
+      >
+        <span style={{ fontFamily: "var(--font-heading)", fontSize: 23, fontWeight: 800, letterSpacing: "-0.025em" }}>
+          {BRAND_HANDLE}
+        </span>
+        <span style={{ fontFamily: "var(--font-body)", fontSize: 15, fontWeight: 700, letterSpacing: "0.12em" }}>
+          {isHook ? "BASIC NOTES" : `${step} / 03`}
+        </span>
+      </div>
 
       <AbsoluteFill
         style={{
-          justifyContent: "center",
-          padding: `${REEL_PAD_TOP + 24}px ${REEL_PAD_X}px ${REEL_PAD_BOTTOM}px`,
+          padding: "164px 58px 188px",
           opacity,
           transform: `translateY(${y}px) scale(${scale})`,
         }}
       >
-        <div
-          style={{
-            ...reelCardStyle,
-            padding: isHook ? "48px 36px 52px" : "44px 34px 52px",
-          }}
-        >
-          {step ? <ReelPointBadge step={step} /> : null}
+        <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
+          <div style={{ position: "relative", zIndex: 2, flexShrink: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 26 }}>
+              <span style={{ width: 48, height: 2, background: accent }} />
+              <span
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: 14,
+                  fontWeight: 700,
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: accent,
+                }}
+              >
+                {isHook ? eyebrow ?? "Mulai dari basic" : `Langkah ${step}`}
+              </span>
+            </div>
 
-          {eyebrow ? <ReelHookEyebrow label={eyebrow} /> : null}
-
-          <div
-            style={{
-              fontFamily: "var(--font-heading)",
-              fontSize: titleSize,
-              fontWeight: 800,
-              lineHeight: 1.08,
-              letterSpacing: "-0.035em",
-              color: BRAND.text,
-              width: "100%",
-            }}
-          >
-            {headline}
-          </div>
-
-          {body ? (
             <div
               style={{
-                marginTop: isHook ? 22 : 24,
-                fontFamily: "var(--font-body)",
-                fontSize: isHook ? 32 : detailSize,
-                lineHeight: 1.48,
-                fontWeight: 600,
-                color: BRAND.muted,
-                width: "100%",
+                maxWidth: 900,
+                fontFamily: "var(--font-heading)",
+                fontSize: headlineSize(headline, isHook),
+                fontWeight: 800,
+                lineHeight: 1.02,
+                letterSpacing: "-0.052em",
+                color: ink,
               }}
             >
-              {body}
+              {headline}
             </div>
-          ) : null}
 
-          <ReelSceneDecoration
-            visual={step ? pickReelVisual(headline, body) : "hook"}
-            imageSrc={imageSrc}
-          />
+            {body ? (
+              <div
+                style={{
+                  marginTop: 28,
+                  maxWidth: 910,
+                  fontFamily: "var(--font-body)",
+                  fontSize: isHook ? 31 : bodySize(body),
+                  lineHeight: 1.48,
+                  fontWeight: 500,
+                  letterSpacing: "-0.018em",
+                  color: muted,
+                }}
+              >
+                {body}
+              </div>
+            ) : null}
+          </div>
+
+          <div style={{ position: "relative", flex: 1, minHeight: 650, marginTop: 34 }}>
+            <div
+              style={{
+                position: "absolute",
+                right: index % 2 === 0 ? -38 : 110,
+                bottom: 8,
+                width: 650,
+                height: 650,
+                borderRadius: "50%",
+                overflow: "hidden",
+                background: dark ? "#EAF2FF" : BRAND.primaryDeep,
+              }}
+            >
+              <ReelSceneDecoration visual={visual} imageSrc={imageSrc} />
+            </div>
+
+            <div
+              aria-hidden
+              style={{
+                position: "absolute",
+                right: index % 2 === 0 ? 420 : 32,
+                bottom: 70,
+                width: 170,
+                height: 170,
+                border: `1px solid ${accent}`,
+              }}
+            />
+
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                bottom: 40,
+                maxWidth: 285,
+                fontFamily: "Georgia, serif",
+                fontSize: 28,
+                lineHeight: 1.22,
+                fontStyle: "italic",
+                color: ink,
+              }}
+            >
+              pelan-pelan,
+              <br />
+              sampai paham.
+            </div>
+          </div>
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

@@ -84,7 +84,7 @@ export const MICROBLOG_CTA_POOL = [
   "Link di bio → virgian.tech",
 ] as const;
 
-const COVER_LAYOUTS: MicroblogCoverLayout[] = ["center"];
+const COVER_LAYOUTS: MicroblogCoverLayout[] = ["hero"];
 
 export function pickCoverLayout(
   seed: string,

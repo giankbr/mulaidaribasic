@@ -53,7 +53,7 @@ export const ReelProgress: React.FC = () => {
               flex: 1,
               height: 5,
               borderRadius: 999,
-              background: "rgba(255,255,255,0.28)",
+              background: "rgba(37,99,235,0.18)",
               overflow: "hidden",
             }}
           >
@@ -62,7 +62,7 @@ export const ReelProgress: React.FC = () => {
                 width: `${fill * 100}%`,
                 height: "100%",
                 borderRadius: 999,
-                background: "#FFFFFF",
+                background: BRAND.primary,
               }}
             />
           </div>
@@ -122,8 +122,8 @@ export const ReelBrandMark: React.FC<{ variant?: WatermarkVariant }> = ({
           gap: 10,
           padding: "8px 16px 8px 8px",
           borderRadius: 999,
-          background: "rgba(255,255,255,0.16)",
-          border: "1px solid rgba(255,255,255,0.35)",
+          background: "rgba(255,255,255,0.82)",
+          border: `1px solid ${BRAND.border}`,
           backdropFilter: "blur(6px)",
         }}
       >
@@ -149,7 +149,7 @@ export const ReelBrandMark: React.FC<{ variant?: WatermarkVariant }> = ({
             fontSize: 21,
             fontWeight: 700,
             letterSpacing: "-0.01em",
-            color: "#FFFFFF",
+            color: BRAND.primaryDeep,
           }}
         >
           mulaidaribasic
@@ -176,7 +176,7 @@ export const ReelBrandMark: React.FC<{ variant?: WatermarkVariant }> = ({
             fontSize: 23,
             fontWeight: 700,
             letterSpacing: "-0.01em",
-            color: "#FFFFFF",
+            color: BRAND.primaryDeep,
           }}
         >
           mulaidaribasic
@@ -194,7 +194,7 @@ export const ReelBrandMark: React.FC<{ variant?: WatermarkVariant }> = ({
             fontSize: 23,
             fontWeight: 700,
             letterSpacing: "-0.01em",
-            color: "#FFFFFF",
+            color: BRAND.primaryDeep,
           }}
         >
           <span style={{ opacity: 0.6 }}>@</span>mulaidaribasic
@@ -229,7 +229,7 @@ export const ReelBrandMark: React.FC<{ variant?: WatermarkVariant }> = ({
           fontSize: 22,
           fontWeight: 700,
           letterSpacing: "-0.01em",
-          color: "#FFFFFF",
+          color: BRAND.primaryDeep,
         }}
       >
         mulaidaribasic
@@ -276,7 +276,7 @@ export const ReelPointBadge: React.FC<{ step: string }> = ({ step }) => (
       height: 54,
       borderRadius: 14,
       border: `1px solid ${BRAND.primary}55`,
-      background: `linear-gradient(165deg, ${BRAND.primaryLight}, ${BRAND.surface})`,
+      background: BRAND.primaryLight,
       display: "grid",
       placeItems: "center",
       marginBottom: 28,

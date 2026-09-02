@@ -35,20 +35,24 @@ export const REEL_DURATION_SEC = 52;
 export const REEL_DURATION_FRAMES = REEL_FPS * REEL_DURATION_SEC;
 
 export const BRAND = {
-  bg: "#EEF1FD",
+  bg: "#F2F3EE",
   surface: "#FFFFFF",
-  primary: "#6981ED",
-  primaryDeep: "#4453C6",
-  primaryLight: "#E4E8FC",
-  primarySoft: "#C3CCF7",
-  text: "#0F172A",
-  muted: "#475569",
-  border: "#C3CCF7",
+  primary: "#0F6A5B",
+  primaryDeep: "#003D34",
+  primaryLight: "#DDEBE6",
+  primarySoft: "#92BDB2",
+  text: "#073B35",
+  muted: "#4D6963",
+  border: "#CAD8D2",
+  darkSurface: "#00483E",
+  onDark: "#F5F4EF",
+  onDarkMuted: "#C4DBD4",
+  cyan: "#93D8CA",
   // aliases for shared animation code
-  indigo: "#6981ED",
-  indigoLight: "#8B9BF2",
-  violet: "#A5B4F5",
-  sky: "#6981ED",
+  indigo: "#0F6A5B",
+  indigoLight: "#68A99B",
+  violet: "#B8D4CC",
+  sky: "#93D8CA",
 } as const;
 
 export const BRAND_HANDLE = "@mulaidaribasic";

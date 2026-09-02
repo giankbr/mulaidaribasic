@@ -2,7 +2,7 @@
 
 Personal brand content pipeline untuk [@mulaidaribasic](https://www.tiktok.com/@mulaidaribasic).
 
-Format native **TikTok 9:16** (1080×1920) — video reels + photo carousel.
+Format **TikTok reel 9:16** (1080×1920) + **carousel 4:5** (1080×1350).
 
 ## Struktur
 
@@ -73,4 +73,4 @@ npm run studio
 
 - Handle: @mulaidaribasic
 - Website: https://www.virgian.tech
-- Visual: light minimalist, biru `#3B82F6`
+- Visual: editorial photomontage, warm ivory `#F2F3EE`, deep emerald `#003D34`

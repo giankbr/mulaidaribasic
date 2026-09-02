@@ -914,14 +914,10 @@ export const ReelCtaCard: React.FC<{ cta: string; durationInFrames: number }> = 
         width: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        textAlign: "center",
+        alignItems: "flex-start",
+        textAlign: "left",
         gap: 30,
-        padding: "72px 52px 80px",
-        borderRadius: 32,
-        border: `1px solid ${BRAND.primarySoft}`,
-        background: `linear-gradient(165deg, ${BRAND.surface} 0%, ${BRAND.primaryLight} 100%)`,
-        boxShadow: "0 24px 60px rgba(68,83,198,0.22), 0 1px 0 rgba(255,255,255,0.9) inset",
+        padding: "40px 26px 60px",
         opacity,
         transform: `translateY(${y}px) scale(${scale})`,
       }}
@@ -958,12 +954,12 @@ export const ReelCtaCard: React.FC<{ cta: string; durationInFrames: number }> = 
       <div
         style={{
           fontFamily: "var(--font-heading)",
-          fontSize: 48,
+          fontSize: 66,
           fontWeight: 800,
           lineHeight: 1.12,
           letterSpacing: "-0.03em",
-          color: BRAND.text,
-          maxWidth: 640,
+          color: BRAND.onDark,
+          maxWidth: 780,
         }}
       >
         {headline}
@@ -975,7 +971,7 @@ export const ReelCtaCard: React.FC<{ cta: string; durationInFrames: number }> = 
           fontSize: 30,
           lineHeight: 1.4,
           fontWeight: 600,
-          color: BRAND.muted,
+          color: BRAND.onDarkMuted,
         }}
       >
         Belajar IT fundamental, mulai dari basic.
@@ -1184,20 +1180,18 @@ export const ReelSceneDecoration: React.FC<{
 }> = ({ visual, ctaLabel, imageSrc }) => (
   <div
     style={{
+      position: "relative",
       flex: 1,
       width: "100%",
-      minHeight: 300,
-      marginTop: 28,
-      position: "relative",
+      height: "100%",
+      minHeight: 0,
       overflow: "hidden",
-      borderRadius: 18,
-      border: `1px solid ${BRAND.primarySoft}`,
-      background: imageSrc
-        ? BRAND.surface
-        : `linear-gradient(180deg, ${BRAND.primaryLight} 0%, ${BRAND.bg} 100%)`,
+      borderRadius: 0,
+      border: "none",
+      background: imageSrc ? BRAND.surface : BRAND.primaryLight,
     }}
   >
-    <div style={{ position: "absolute", inset: imageSrc ? 0 : "8% 4% 4%", opacity: 0.92 }}>
+    <div style={{ position: "absolute", inset: imageSrc ? 0 : "10%", opacity: 0.96 }}>
       {imageSrc ? (
         <AiIllustration src={imageSrc} />
       ) : (

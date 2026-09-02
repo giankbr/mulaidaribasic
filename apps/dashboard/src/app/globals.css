@@ -56,8 +56,8 @@
  * Coral reserved for destructive / error chart series only.
  */
 :root {
-  --background: #f7f7f5;
-  --foreground: #1a1a1a;
+  --background: #f5f9ff;
+  --foreground: #0f172a;
   --card: #ffffff;
   --card-foreground: #1a1a1a;
   --popover: #ffffff;
@@ -67,14 +67,14 @@
   --secondary: #eff6ff;
   --secondary-foreground: #1d4ed8;
   --muted: #f0f0ed;
-  --muted-foreground: #8a8a85;
-  --accent: #eff6ff;
+  --muted-foreground: #64748b;
+  --accent: #dbeafe;
   --accent-foreground: #1d4ed8;
   --destructive: #e4574b;
   --success: #1f9d55;
   --success-foreground: #ffffff;
-  --border: #e5e5e2;
-  --input: #e5e5e2;
+  --border: #d7e5fa;
+  --input: #cbdcf5;
   --ring: #2563eb;
   --chart-1: #2563eb;
   --chart-2: #e4574b;
@@ -82,14 +82,15 @@
   --chart-4: #d97706;
   --chart-5: #a8a29e;
   --radius: 1.125rem;
-  --sidebar: #fafaf8;
-  --sidebar-foreground: #1a1a1a;
-  --sidebar-primary: #2563eb;
+  /* Sidebar built off the primary brand blue (dark shell, Postly-style), not a separate hue. */
+  --sidebar: color-mix(in srgb, var(--primary) 30%, #050a16 70%);
+  --sidebar-foreground: color-mix(in srgb, var(--primary) 20%, white 80%);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #efefec;
-  --sidebar-accent-foreground: #1a1a1a;
-  --sidebar-border: #ededea;
-  --sidebar-ring: #2563eb;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: color-mix(in srgb, var(--primary) 75%, black 25%);
+  --sidebar-border: #ffffff14;
+  --sidebar-ring: var(--primary);
 }
 
 .dark {
@@ -118,14 +119,14 @@
   --chart-3: #5eead4;
   --chart-4: #fbbf24;
   --chart-5: #78716c;
-  --sidebar: #161613;
-  --sidebar-foreground: #f5f5f2;
-  --sidebar-primary: #3b82f6;
+  --sidebar: color-mix(in srgb, var(--primary) 30%, #050a16 70%);
+  --sidebar-foreground: color-mix(in srgb, var(--primary) 20%, white 80%);
+  --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #262622;
-  --sidebar-accent-foreground: #f5f5f2;
-  --sidebar-border: #ffffff12;
-  --sidebar-ring: #3b82f6;
+  --sidebar-accent: #ffffff;
+  --sidebar-accent-foreground: color-mix(in srgb, var(--primary) 75%, black 25%);
+  --sidebar-border: #ffffff14;
+  --sidebar-ring: var(--primary);
 }
 
 @layer base {

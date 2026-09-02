@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, PanelLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Bell, ChevronRight, PanelLeft, Search, Sparkles } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
+import { KeyboardShortcutsDialog } from "@/components/layout/keyboard-shortcuts-dialog";
 import { useShell } from "@/components/layout/app-shell";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { cn } from "@/lib/utils";
 
 const LABELS: Record<string, string> = {
   "": "Dashboard",
@@ -47,7 +49,7 @@ export function SiteHeader() {
         ];
 
   return (
-    <header className="flex h-[52px] shrink-0 items-center gap-2 border-b border-border/80 bg-card px-4 sm:px-6">
+    <header className="flex h-[60px] shrink-0 items-center gap-2 border-b border-border/80 bg-card px-4 sm:px-6">
       <Button
         variant="ghost"
         size="icon-sm"
@@ -64,7 +66,7 @@ export function SiteHeader() {
             <span key={crumb.href} className="flex min-w-0 items-center gap-1">
               {i > 0 && <ChevronRight className="size-3.5 shrink-0 text-muted-foreground/60" />}
               {last ? (
-                <span className="truncate font-medium text-foreground">{crumb.label}</span>
+                <span className="truncate font-semibold text-foreground">{crumb.label}</span>
               ) : (
                 <Link
                   href={crumb.href}
@@ -78,7 +80,34 @@ export function SiteHeader() {
         })}
       </nav>
 
-      <ModeToggle />
+      <div className="flex shrink-0 items-center gap-1">
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className="text-muted-foreground"
+          aria-label="Search"
+          onClick={() => {
+            const el = document.getElementById("sidebar-nav-search") as HTMLInputElement | null;
+            el?.focus();
+          }}
+        >
+          <Search />
+        </Button>
+        <Link
+          href="/pipeline"
+          aria-label="Activity"
+          className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "text-muted-foreground")}
+        >
+          <Bell />
+        </Link>
+        <KeyboardShortcutsDialog />
+        <ModeToggle />
+
+        <Link href="/assistant" className={cn(buttonVariants({ size: "sm" }), "ml-1.5")}>
+          <Sparkles data-icon="inline-start" />
+          <span className="hidden sm:inline">Buat konten baru</span>
+        </Link>
+      </div>
     </header>
   );
 }

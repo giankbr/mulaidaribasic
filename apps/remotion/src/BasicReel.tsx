@@ -1,23 +1,22 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile } from "remotion";
-import { loadFont as loadPlusJakarta } from "@remotion/google-fonts/PlusJakartaSans";
-import { BrandBackground } from "./components/BrandBackground";
+import { loadFont as loadBeVietnamPro } from "@remotion/google-fonts/BeVietnamPro";
+import { BrandBackground, EditorialBackdrop } from "./components/BrandBackground";
 import { TextScene } from "./components/TextScene";
 import {
   REEL_SCENE_SHELL,
   ReelProgress,
-  ReelTopTagline,
 } from "./components/reel-ui";
 import { ReelCaptions } from "./components/ReelCaptions";
 import { ReelCtaCard } from "./components/ReelSceneDecoration";
 import { SCENES, type ReelProps } from "./lib/constants";
 import { SCENE_TRANSITION_FRAMES } from "./lib/reel-motion";
 
-const { fontFamily: headingFont } = loadPlusJakarta("normal", {
+const { fontFamily: headingFont } = loadBeVietnamPro("normal", {
   weights: ["700", "800"],
   subsets: ["latin"],
 });
-const { fontFamily: bodyFont } = loadPlusJakarta("normal", {
+const { fontFamily: bodyFont } = loadBeVietnamPro("normal", {
   weights: ["500", "600", "700"],
   subsets: ["latin"],
 });
@@ -94,7 +93,25 @@ export const BasicReel: React.FC<ReelProps> = ({
 
       <Sequence from={sceneFrom(SCENES.cta.from)} durationInFrames={sceneDuration(SCENES.cta.duration)}>
         <AbsoluteFill>
-          <ReelTopTagline />
+          <EditorialBackdrop tone="dark" index={4} />
+          <div
+            style={{
+              position: "absolute",
+              top: 48,
+              left: 54,
+              right: 54,
+              display: "flex",
+              justifyContent: "space-between",
+              color: "#F7F8F4",
+              fontFamily: "var(--font-heading)",
+              fontSize: 22,
+              fontWeight: 800,
+              zIndex: 3,
+            }}
+          >
+            <span>@mulaidaribasic</span>
+            <span style={{ fontSize: 15, letterSpacing: "0.12em" }}>SAVE / FOLLOW</span>
+          </div>
           <AbsoluteFill
             style={{
               justifyContent: "center",

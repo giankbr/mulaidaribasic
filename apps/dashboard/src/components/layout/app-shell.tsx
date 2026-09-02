@@ -52,7 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex h-svh w-full overflow-hidden bg-background">
         <aside
           className={cn(
-            "hidden shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 ease-out md:flex",
+            "hidden shrink-0 flex-col border-r border-sidebar-border bg-sidebar transition-[width] duration-200 ease-out md:flex",
             collapsed ? "w-[64px]" : "w-[248px]",
           )}
         >
@@ -66,7 +66,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="w-[280px] bg-card p-0">
+        <SheetContent
+          side="left"
+          className="w-[280px] bg-sidebar p-0 [&_button]:text-white [&_button:hover]:bg-white/10"
+        >
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation</SheetTitle>
           </SheetHeader>

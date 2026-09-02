@@ -64,7 +64,7 @@ export default function BrandStudioPage() {
             </div>
             <div>
               <p className="text-xs text-muted-foreground">Font</p>
-              <p className="font-medium">Plus Jakarta Sans</p>
+              <p className="font-medium">Be Vietnam Pro</p>
             </div>
           </CardContent>
         </Card>

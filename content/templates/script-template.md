@@ -1,33 +1,33 @@
-# Script: [Judul Topik]
+# Script: [Judul yang jelas]
 
-**Date:** YYYY-MM-DD  
-**Platform:** IG Reels + TikTok  
-**Pillar:** [Web Basic / Backend Basic / Git & Tools / dll]  
+**Date:** YYYY-MM-DD
+**Platform:** TikTok
+**Pillar:** [Web Basic / Backend Basic / Database Basic / Git & Tools / Konsep Fundamental / Belajar IT]
 **Duration target:** 52 detik  
 **Status:** draft
 
 ---
 
 ## Hook (0–4 detik)
-**Headline:** [8-14 kata, hook kuat]
-**Subtitle:** [18-32 kata, 1-2 kalimat konteks]
+**Headline:** [Pertanyaan atau masalah yang langsung dikenali pemula]
+**Subtitle:** [Konteks singkat. Jangan mengulang headline.]
 
 ## Body (3–46 detik)
 
 ### Poin 1
-**Judul:** [6-10 kata]
-**Isi:** [2-3 kalimat, 24-40 kata]
+**Judul:** [Satu ide utama, 6–10 kata]
+**Isi:** [Penjelasan aktif, konkret, dan mudah dibayangkan. Jika ada istilah teknis, jelaskan dengan analogi singkat.]
 
 ### Poin 2
-**Judul:** [6-10 kata]
-**Isi:** [2-3 kalimat, 24-40 kata]
+**Judul:** [Satu ide utama, 6–10 kata]
+**Isi:** [Contoh atau langkah yang bisa langsung dipahami pemula.]
 
 ### Poin 3
-**Judul:** [6-10 kata]
-**Isi:** [2-3 kalimat, 24-40 kata]
+**Judul:** [Satu ide utama, 6–10 kata]
+**Isi:** [Batasan, kesalahan umum, atau kapan konsep ini dipakai.]
 
 ## CTA (46–52 detik)
-> [12-18 kata, soft CTA follow/save/share]
+> [Satu ajakan yang lembut dan spesifik, 12–18 kata]
 
 ---
 
@@ -41,11 +41,14 @@
 ```
 
 ## Visual notes
-- Background: light `#F4F8FF` + biru `#3B82F6` (match virgian.tech)
-- Thumbnail text: [UPPERCASE 2-3 kata, e.g. HTTP BASIC]
+- Arah visual: editorial campaign, photomontage objek/tangan nyata, tactile paper-cut, tanpa teks
+- Background: `#F2F3EE`, primary `#0F6A5B`, dark `#003D34`, text `#073B35`
+- Thumbnail text: [UPPERCASE, 2–4 kata]
+- Visual metaphor: [benda atau proses yang membantu menjelaskan konsep]
 
 ## Caption
 ```
-[Paragraf detail untuk IG/TikTok caption + hashtags]
-#MulaiDariBasic #BelajarIT #WebDev #ProgrammingIndonesia
+[Buka dengan satu kalimat yang merangkum masalah.] [Jelaskan konsep dengan contoh.] [Tutup dengan satu ajakan.]
+
+#MulaiDariBasic #BelajarIT #BelajarCoding #ProgrammingIndonesia
 ```

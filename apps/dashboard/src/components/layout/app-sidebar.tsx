@@ -8,18 +8,14 @@ import {
   LayoutGrid,
   CalendarDays,
   Lightbulb,
-  BookOpen,
   GalleryHorizontal,
   Bookmark,
   FolderOpen,
-  Palette,
-  Wand2,
-  History,
   BarChart3,
   SlidersHorizontal,
   Search,
+  ChevronsUpDown,
 } from "lucide-react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
@@ -34,38 +30,27 @@ type NavSection = {
   items: NavItem[];
 };
 
+// Scope sengaja diperkecil: cuma tools yang kepake buat siklus
+// ide -> generate -> render -> pantau -> analisis. Halaman lain
+// (Knowledge Hub, Brand, Design Master, History) tetap ada di /url,
+// cuma gak dipasang di nav biar menu gak melebar dari goal utama.
 const SECTIONS: NavSection[] = [
   {
-    label: "Workspace",
+    label: "Produksi",
     items: [
       { title: "Dashboard", url: "/", icon: LayoutGrid },
-      { title: "Calendar", url: "/calendar", icon: CalendarDays },
       { title: "Assistant", url: "/assistant", icon: Sparkles },
+      { title: "Calendar", url: "/calendar", icon: CalendarDays },
       { title: "Pipeline", url: "/pipeline", icon: GalleryHorizontal },
       { title: "Analytics", url: "/analytics", icon: BarChart3 },
     ],
   },
   {
-    label: "Library",
+    label: "Konten",
     items: [
       { title: "Idea Vault", url: "/idea-vault", icon: Lightbulb },
-      { title: "Knowledge", url: "/knowledge-hub", icon: BookOpen },
       { title: "Prompts", url: "/prompt-library", icon: Bookmark },
       { title: "Assets", url: "/asset-manager", icon: FolderOpen },
-    ],
-  },
-  {
-    label: "Studio",
-    items: [
-      { title: "Brand", url: "/brand-studio", icon: Palette },
-      { title: "Design", url: "/design-master", icon: Wand2 },
-    ],
-  },
-  {
-    label: "System",
-    items: [
-      { title: "History", url: "/history", icon: History },
-      { title: "Settings", url: "/settings", icon: SlidersHorizontal },
     ],
   },
 ];
@@ -94,18 +79,15 @@ function NavLink({
       onClick={onNavigate}
       title={collapsed ? item.title : undefined}
       className={cn(
-        "group/nav relative flex h-9 items-center gap-2.5 rounded-xl border text-[13px] transition-[background-color,color,box-shadow,border-color] duration-150",
+        "group/nav relative flex h-9 items-center gap-2.5 rounded-xl text-[13px] transition-[background-color,color] duration-150",
         collapsed ? "justify-center px-0" : "px-2.5",
         active
-          ? "border-border/90 bg-card font-semibold text-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#2a2a27] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]"
-          : "border-transparent font-medium text-muted-foreground hover:border-border/80 hover:bg-card hover:text-foreground hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:hover:border-white/10 dark:hover:bg-[#2a2a27] dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]",
+          ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground shadow-sm"
+          : "font-medium text-sidebar-foreground/75 hover:bg-white/[0.06] hover:text-sidebar-foreground",
       )}
     >
       <item.icon
-        className={cn(
-          "size-[18px] shrink-0 transition-opacity",
-          active ? "opacity-100" : "opacity-70 group-hover/nav:opacity-100",
-        )}
+        className={cn("size-[18px] shrink-0 transition-opacity", active ? "opacity-100" : "opacity-80 group-hover/nav:opacity-100")}
         strokeWidth={active ? 2 : 1.6}
       />
       {!collapsed && <span className="flex-1 truncate">{item.title}</span>}
@@ -145,9 +127,9 @@ export function AppSidebar({
   }, [query]);
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
       {/* Brand */}
-      <div className={cn("shrink-0", collapsed ? "px-2 pt-3 pb-2" : "px-3.5 pt-4 pb-3")}>
+      <div className={cn("shrink-0", collapsed ? "px-2 pt-3.5 pb-2" : "px-3 pt-4 pb-3")}>
         <Link
           href="/"
           onClick={onNavigate}
@@ -157,28 +139,43 @@ export function AppSidebar({
             collapsed ? "justify-center" : "px-0.5",
           )}
         >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-primary text-white">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-sidebar-primary text-sidebar-primary-foreground">
             <Sparkles className="size-3.5" strokeWidth={2} />
           </div>
           {!collapsed && (
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[14px] font-semibold tracking-tight">MDB Studio</p>
-              <p className="truncate text-[11px] text-muted-foreground">Content pipeline</p>
+              <p className="truncate text-[14px] font-semibold tracking-tight text-white">MDB Studio</p>
+              <p className="truncate text-[11px] text-sidebar-foreground/60">Content pipeline</p>
             </div>
           )}
         </Link>
 
+        {/* Workspace switcher pill */}
         {!collapsed && (
-          <div className="relative mt-3.5">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Link
+            href="/settings"
+            onClick={onNavigate}
+            className="mt-3 flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-2.5 py-2 text-left transition-colors hover:bg-white/[0.09]"
+          >
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary/20 text-[11px] font-semibold text-sidebar-primary">
+              M
+            </span>
+            <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-white">@mulaidaribasic</span>
+            <ChevronsUpDown className="size-3.5 shrink-0 text-sidebar-foreground/50" />
+          </Link>
+        )}
+
+        {!collapsed && (
+          <div className="relative mt-2.5">
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-sidebar-foreground/50" />
             <Input
               id="sidebar-nav-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search…"
-              className="h-9 rounded-lg border border-transparent bg-muted/80 pl-8 pr-11 text-[13px] shadow-none placeholder:text-muted-foreground/70 focus-visible:border-border focus-visible:bg-background"
+              className="h-9 rounded-lg border-white/10 bg-white/[0.05] pl-8 pr-11 text-[13px] text-white shadow-none placeholder:text-sidebar-foreground/45 focus-visible:border-white/20 focus-visible:bg-white/[0.08] focus-visible:ring-sidebar-primary/40"
             />
-            <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-md bg-background/80 px-1.5 py-0.5 font-sans text-[10px] font-medium text-muted-foreground ring-1 ring-border/80">
+            <kbd className="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-md bg-black/20 px-1.5 py-0.5 font-sans text-[10px] font-medium text-sidebar-foreground/60 ring-1 ring-white/10">
               ⌘F
             </kbd>
           </div>
@@ -189,7 +186,7 @@ export function AppSidebar({
       <nav className={cn("flex-1 overflow-y-auto pb-3", collapsed ? "px-2" : "px-2.5")}>
         {filtered && !collapsed ? (
           <div className="space-y-0.5 px-0.5">
-            <p className="mb-1.5 px-2 text-[10px] font-medium tracking-wider text-muted-foreground/80 uppercase">
+            <p className="mb-1.5 px-2 text-[10px] font-medium tracking-wider text-sidebar-foreground/50 uppercase">
               Results
             </p>
             {filtered.map((item) => (
@@ -209,14 +206,14 @@ export function AppSidebar({
                 {!collapsed && (
                   <p
                     className={cn(
-                      "mb-1 px-2.5 text-[10px] font-medium tracking-wider text-muted-foreground/70 uppercase",
+                      "mb-1 px-2.5 text-[10px] font-medium tracking-wider text-sidebar-foreground/45 uppercase",
                       i > 0 && "mt-1",
                     )}
                   >
                     {section.label}
                   </p>
                 )}
-                {collapsed && i > 0 && <div className="mx-auto mb-2 h-px w-5 bg-border" />}
+                {collapsed && i > 0 && <div className="mx-auto mb-2 h-px w-5 bg-white/10" />}
                 {section.items.map((item) => (
                   <NavLink
                     key={item.url}
@@ -232,29 +229,14 @@ export function AppSidebar({
         )}
       </nav>
 
-      {/* Profile */}
-      <div className={cn("shrink-0 border-t border-border/60", collapsed ? "p-2" : "p-2.5")}>
-        <Link
-          href="/settings"
-          onClick={onNavigate}
-          title={collapsed ? "@mulaidaribasic" : undefined}
-          className={cn(
-            "flex items-center gap-2.5 rounded-xl border border-transparent transition-[background-color,box-shadow,border-color] duration-150 hover:border-border/80 hover:bg-card hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_0_0_rgba(0,0,0,0.06)] dark:hover:border-white/10 dark:hover:bg-[#2a2a27] dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_1px_0_0_rgba(0,0,0,0.45)]",
-            collapsed ? "justify-center p-1.5" : "px-2 py-2",
-          )}
-        >
-          <Avatar className="size-8 ring-1 ring-border/60">
-            <AvatarFallback className="bg-primary/10 text-[11px] font-semibold text-primary">
-              M
-            </AvatarFallback>
-          </Avatar>
-          {!collapsed && (
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium leading-tight">@mulaidaribasic</p>
-              <p className="truncate text-[11px] text-muted-foreground leading-tight">Local studio</p>
-            </div>
-          )}
-        </Link>
+      {/* Account setting */}
+      <div className={cn("shrink-0 border-t border-white/10", collapsed ? "p-2" : "p-2.5")}>
+        <NavLink
+          item={{ title: "Account Setting", url: "/settings", icon: SlidersHorizontal }}
+          active={isActive(pathname, "/settings")}
+          collapsed={collapsed}
+          onNavigate={onNavigate}
+        />
       </div>
     </div>
   );

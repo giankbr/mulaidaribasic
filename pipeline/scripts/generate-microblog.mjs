@@ -54,7 +54,7 @@ const date = new Date().toISOString().slice(0, 10);
 const outPath = join(ROOT, "content", "microblog", `${date}-${slug}.md`);
 
 const prompt = `Kamu educator IT personal brand @mulaidaribasic (Mulai Dari Basic / virgian.tech).
-Tone: humble, edukatif, jelas — BUKAN agency speak. Target: pemula IT.
+Tone: bahasa Indonesia santai yang natural, hangat, jelas, dan edukatif. Gunakan “kamu” bila perlu, jangan memaksa pola “gue/lo”. BUKAN agency speak. Target: pemula IT.
 
 COPY RULES (WAJIB):
 ${copyRules}
@@ -67,13 +67,13 @@ ${template}
 
 Topik: "${topic}"
 
-Tulis IG microblog carousel 6 slide. Setiap slide: **Headline** + **Subtitle** (2-3 kalimat, 24-40 kata) + **Detail** (2 bullet, 10-16 kata).
+Tulis IG microblog carousel 6 slide. Setiap slide: **Headline** + **Subtitle** (2-3 kalimat, 24-40 kata) + **Detail** (2 bullet, 10-16 kata). Gunakan alur: hook, konsep, cara kerja, contoh, kesimpulan, CTA.
 Opsional: **Visual** (api|layers|code|grid|nodes|monolith|pipeline|cloud|wireframe|product|none) dan **Code** (2-4 baris jika visual code).
 Slide 1 hook: pakai **Visual:** api atau code. Slide CTA: **Visual:** none.
 **CTA:** rotate (Save buat belajar nanti, Follow @mulaidaribasic, Share ke temen yang baru mulai, Link di bio → virgian.tech).
 Pakai pipe (|) untuk pecah baris headline. Pakai **accent** pada kata kunci di headline.
-Hashtags: #MulaiDariBasic #BelajarIT #WebDev #ProgrammingIndonesia
-Kalimat pakai koma/titik biasa. Dilarang em dash (—), --, dan ---.
+Hashtags: #MulaiDariBasic #BelajarIT #BelajarCoding #ProgrammingIndonesia
+Pakai kalimat aktif dan koma/titik biasa. Dilarang em dash (—), --, dan ---.
 Detail panjang hanya di caption IG.`;
 
 const res = await fetch("https://api.z.ai/api/coding/paas/v4/chat/completions", {

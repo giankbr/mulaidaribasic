@@ -1,12 +1,12 @@
 import React from "react";
-import { loadFont as loadPlusJakarta } from "@remotion/google-fonts/PlusJakartaSans";
+import { loadFont as loadBeVietnamPro } from "@remotion/google-fonts/BeVietnamPro";
 import { BRAND } from "../lib/constants";
 
-const { fontFamily: headingFont } = loadPlusJakarta("normal", {
+const { fontFamily: headingFont } = loadBeVietnamPro("normal", {
   weights: ["700", "800"],
   subsets: ["latin"],
 });
-const { fontFamily: bodyFont } = loadPlusJakarta("normal", {
+const { fontFamily: bodyFont } = loadBeVietnamPro("normal", {
   weights: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });
@@ -30,9 +30,12 @@ export const Headline: React.FC<{
   cover?: boolean;
   align?: "left" | "center";
   maxWidth?: number;
-}> = ({ headline, size, cover, align = "left", maxWidth }) => {
+  tone?: "light" | "dark";
+}> = ({ headline, size, cover, align = "left", maxWidth, tone = "light" }) => {
   const lines = headline.split("|").map((l) => l.trim()).filter(Boolean);
   const singleLine = lines.length === 1;
+  const ink = tone === "dark" ? BRAND.onDark : BRAND.text;
+  const accent = tone === "dark" ? BRAND.cyan : BRAND.primary;
 
   return (
     <div style={{ maxWidth: maxWidth ?? (cover ? 960 : 900), textAlign: align, width: "100%" }}>
@@ -45,7 +48,7 @@ export const Headline: React.FC<{
             fontWeight: cover ? 700 : 800,
             lineHeight: cover ? 1.05 : 1.08,
             letterSpacing: cover ? "-0.043em" : "-0.035em",
-            color: BRAND.text,
+            color: ink,
             marginBottom: li < lines.length - 1 ? (cover ? 10 : 8) : 0,
             whiteSpace: singleLine ? "nowrap" : "normal",
             overflow: singleLine ? "visible" : undefined,
@@ -55,7 +58,7 @@ export const Headline: React.FC<{
             <span
               key={i}
               style={{
-                color: part.accent ? BRAND.primary : BRAND.text,
+                color: part.accent ? accent : ink,
                 fontWeight: part.accent && cover ? 800 : undefined,
               }}
             >
@@ -68,7 +71,7 @@ export const Headline: React.FC<{
   );
 };
 
-export const DetailList: React.FC<{ items: string[]; compact?: boolean }> = ({ items, compact }) => (
+export const DetailList: React.FC<{ items: string[]; compact?: boolean; tone?: "light" | "dark" }> = ({ items, compact, tone = "light" }) => (
   <ul style={{ marginTop: compact ? 14 : 18, paddingLeft: 0, listStyle: "none", maxWidth: 760 }}>
     {items.map((item, i) => (
       <li
@@ -81,10 +84,10 @@ export const DetailList: React.FC<{ items: string[]; compact?: boolean }> = ({ i
           fontSize: compact ? 18 : 20,
           lineHeight: 1.45,
           fontWeight: 600,
-          color: BRAND.text,
+          color: tone === "dark" ? BRAND.onDark : BRAND.text,
         }}
       >
-        <span style={{ color: BRAND.primary, fontWeight: 700 }}>→</span>
+        <span style={{ color: tone === "dark" ? BRAND.cyan : BRAND.primary, fontWeight: 700 }}>→</span>
         <span>{item}</span>
       </li>
     ))}
@@ -97,7 +100,8 @@ export const Subtitle: React.FC<{
   align?: "left" | "center";
   size?: "sm" | "md";
   dense?: boolean;
-}> = ({ text, compact, align = "left", size = "md", dense }) => (
+  tone?: "light" | "dark";
+}> = ({ text, compact, align = "left", size = "md", dense, tone = "light" }) => (
   <p
     style={{
       marginTop: dense ? 14 : compact ? 16 : 22,
@@ -109,7 +113,7 @@ export const Subtitle: React.FC<{
       fontSize: size === "sm" ? 23 : compact ? 25 : dense ? 23 : 25,
       fontWeight: 600,
       lineHeight: dense ? 1.42 : 1.46,
-      color: BRAND.muted,
+      color: tone === "dark" ? BRAND.onDarkMuted : BRAND.muted,
       letterSpacing: "-0.01em",
       textAlign: align,
     }}
@@ -176,8 +180,8 @@ export const MicroblogTopTagline: React.FC = () => (
         alignItems: "center",
         padding: "8px 18px",
         borderRadius: 999,
-        background: "rgba(15,23,42,0.28)",
-        border: "1px solid rgba(255,255,255,0.22)",
+        background: "rgba(255,255,255,0.82)",
+        border: `1px solid ${BRAND.border}`,
         backdropFilter: "blur(8px)",
       }}
     >
@@ -187,7 +191,7 @@ export const MicroblogTopTagline: React.FC = () => (
           fontSize: 18,
           fontWeight: 700,
           letterSpacing: "-0.02em",
-          color: "rgba(255,255,255,0.95)",
+          color: BRAND.primaryDeep,
         }}
       >
         mulaidaribasic
@@ -212,7 +216,7 @@ export const MicroblogGhostWatermark: React.FC = () => (
         fontWeight: 800,
         lineHeight: 0.82,
         letterSpacing: "-0.05em",
-        color: "rgba(255,255,255,0.10)",
+        color: "rgba(37,99,235,0.08)",
         pointerEvents: "none",
         userSelect: "none",
         whiteSpace: "nowrap",
@@ -235,7 +239,7 @@ export const MicroblogGhostWatermark: React.FC = () => (
         fontWeight: 800,
         lineHeight: 0.82,
         letterSpacing: "-0.05em",
-        color: "rgba(255,255,255,0.08)",
+        color: "rgba(37,99,235,0.06)",
         pointerEvents: "none",
         userSelect: "none",
         whiteSpace: "nowrap",
@@ -252,7 +256,8 @@ export const MicroblogGhostWatermark: React.FC = () => (
 export const MicroblogProgress: React.FC<{
   slideIndex: number;
   slideTotal: number;
-}> = ({ slideIndex, slideTotal }) => (
+  tone?: "light" | "dark";
+}> = ({ slideIndex, slideTotal, tone = "light" }) => (
   <div
     style={{
       position: "absolute",
@@ -274,7 +279,7 @@ export const MicroblogProgress: React.FC<{
             flex: 1,
             height: 5,
             borderRadius: 999,
-            background: "rgba(255,255,255,0.28)",
+            background: tone === "dark" ? "rgba(247,248,244,0.22)" : "rgba(30,91,255,0.16)",
             overflow: "hidden",
           }}
         >
@@ -283,7 +288,7 @@ export const MicroblogProgress: React.FC<{
               width: filled ? "100%" : "0%",
               height: "100%",
               borderRadius: 999,
-              background: "#FFFFFF",
+              background: tone === "dark" ? BRAND.cyan : BRAND.primary,
             }}
           />
         </div>
@@ -294,7 +299,8 @@ export const MicroblogProgress: React.FC<{
 
 export const CtaPill: React.FC<{ label: string }> = ({ label }) => {
   const l = label.toLowerCase();
-  const icon = l.includes("save") || l.includes("simpan") ? "🔖" : l.includes("follow") ? "+" : "↗";
+  const isSave = l.includes("save") || l.includes("simpan");
+  const icon = l.includes("follow") ? "+" : "↗";
 
   return (
     <div
@@ -322,7 +328,19 @@ export const CtaPill: React.FC<{ label: string }> = ({ label }) => {
           fontWeight: 700,
         }}
       >
-        {icon}
+        {isSave ? (
+          <span
+            style={{
+              width: 9,
+              height: 13,
+              background: BRAND.primary,
+              clipPath: "polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%)",
+              transform: "translateY(-1px)",
+            }}
+          />
+        ) : (
+          icon
+        )}
       </div>
       <span
         style={{
@@ -398,10 +416,10 @@ export const VisualFrame: React.FC<{
       width: "100%",
       height: fill ? "100%" : height,
       position: "relative",
-      borderRadius: 28,
+      borderRadius: 20,
       border: `1px solid ${BRAND.primarySoft}`,
-      background: `linear-gradient(165deg, ${BRAND.surface} 0%, ${BRAND.primaryLight} 100%)`,
-      boxShadow: "0 12px 32px rgba(59,130,246,0.12), 0 1px 0 rgba(255,255,255,0.9) inset",
+      background: BRAND.surface,
+      boxShadow: "0 10px 24px rgba(37,99,235,0.08)",
       overflow: "hidden",
       padding: 8,
     }}

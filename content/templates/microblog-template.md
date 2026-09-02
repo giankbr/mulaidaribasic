@@ -1,48 +1,69 @@
-# IG Microblog: [TITLE]
+# IG Microblog: [Judul yang jelas]
 
-**Date:** YYYY-MM-DD  
-**Format:** Carousel 4:5 (IG photo)  
-**Pillar:** [Web Basic | Backend Basic | Git & Tools | ...]  
-**Slides:** 6  
+**Date:** YYYY-MM-DD
+**Format:** Carousel 4:5 (1080×1350)
+**Pillar:** [Web Basic | Backend Basic | Database Basic | Git & Tools | Konsep Fundamental | Belajar IT]
+**Slides:** 6
 
 ---
 
 ## Slide 1 — Hook
-**Headline:** [judul, pakai **accent** dan `|` untuk pecah baris]
-**Subtitle:** [2-3 kalimat, 24-40 kata]
-**Cover:** [classic | hero | center] (opsional)
-**Visual:** [api | layers | code | ...]
+**Headline:** [Masalah atau pertanyaan]|[**kata kunci**]
+**Subtitle:** [Konteks singkat yang membuat orang ingin lanjut membaca.]
+**Cover:** center
+**Visual:** [api | layers | code | grid | nodes | product]
 **Detail:**
-- [bullet penegasan 1]
-- [bullet penegasan 2]
+- [Fakta atau janji belajar pertama]
+- [Alasan topik ini berguna]
 
-## Slide 2
-**Headline:** ...
-**Subtitle:** ...
-**Visual:** [code | api | layers | ...]
-**Code:** (opsional, jika visual code)
-- baris kode 1
-- baris kode 2
+## Slide 2 — Konsep pertama
+**Headline:** [Konsep sederhana]|[**istilah penting**]
+**Subtitle:** [Jelaskan konsep dengan kalimat aktif dan satu analogi jika perlu.]
+**Visual:** [sesuai konteks]
 **Detail:**
-- ...
-- ...
+- [Ciri atau fungsi utama]
+- [Contoh penggunaan]
+
+## Slide 3 — Cara kerjanya
+**Headline:** [Urutan proses]|[**bagian penting**]
+**Subtitle:** [Jelaskan apa yang terjadi dari awal sampai akhir, tanpa jargon yang belum dijelaskan.]
+**Visual:** [pipeline | nodes | layers | api]
+**Detail:**
+- [Langkah pertama]
+- [Langkah berikutnya]
+
+## Slide 4 — Contoh nyata
+**Headline:** [Lihat contohnya]|[**di sini**]
+**Subtitle:** [Gunakan contoh yang dekat dengan kegiatan coding sehari-hari.]
+**Visual:** code
+**Code:**
+- [baris kode 1]
+- [baris kode 2]
+**Detail:**
+- [Apa yang perlu diperhatikan]
+- [Kesalahan yang sering terjadi]
+
+## Slide 5 — Kesimpulan
+**Headline:** [Yang perlu diingat]|[**cukup ini**]
+**Subtitle:** [Rangkum inti materi. Beri batasan jika konsepnya tidak selalu berlaku.]
+**Visual:** [none | layers | product]
+**Detail:**
+- [Inti pertama]
+- [Inti kedua]
 
 ## Slide 6 — CTA
-**Headline:** ...
-**Subtitle:** ...
+**Headline:** [Mulai dari sini]|[**pelan-pelan**]
+**Subtitle:** [Ajak pembaca menyimpan atau membagikan materi secara natural.]
 **Visual:** none
-**CTA:** [Save buat belajar nanti / Follow @mulaidaribasic / Share / Link bio]
+**CTA:** [Save dulu, siapa tahu nanti perlu.]
 
 ---
 
 ## Caption (IG feed)
 ```
-[Paragraf panjang untuk IG feed — lebih detail dari slide]
+[Buka dengan masalah yang sering dialami pemula.] [Jelaskan materi lebih lengkap daripada slide.] [Berikan satu contoh praktis.] [Tutup dengan satu CTA.]
+
+#MulaiDariBasic #BelajarIT #BelajarCoding #ProgrammingIndonesia
 ```
 
-**Rules:**
-- Headline: 4–8 kata per baris, `**accent**` biru
-- Subtitle: 2–3 kalimat (24–40 kata), koma/titik normal
-- Visual: sesuai konteks IT basic (lihat copy-rules)
-- CTA slide 6: rotate dari pool brief
-- Caption: detail lengkap untuk feed IG
+**Arah visual:** editorial campaign; warm ivory `#F2F3EE`, deep emerald `#003D34`, muted teal `#0F6A5B`; ilustrasi photomontage dengan objek/tangan nyata dan paper-cut, tanpa teks.

@@ -54,7 +54,7 @@ const date = new Date().toISOString().slice(0, 10);
 const outPath = join(ROOT, "content", "reels", `${date}-${slug}.md`);
 
 const prompt = `Kamu educator IT personal brand @mulaidaribasic (Mulai Dari Basic / virgian.tech).
-Tone: humble, edukatif, jelas — BUKAN agency speak. Target: pemula IT.
+Tone: bahasa Indonesia santai yang natural, hangat, jelas, dan edukatif. Gunakan “kamu” bila perlu, jangan memaksa pola “gue/lo”. BUKAN agency speak. Target: pemula IT.
 
 COPY RULES (WAJIB):
 ${copyRules}
@@ -69,10 +69,10 @@ Topik: "${topic}"
 
 Setiap hook WAJIB pakai **Headline:** dan **Subtitle:** terpisah.
 Setiap poin WAJIB pakai **Judul:** (6-10 kata) dan **Isi:** (2-3 kalimat, 24-40 kata) terpisah.
-Visual notes: light background, biru #3B82F6, match virgian.tech.
+Visual notes: premium editorial photomontage, warm ivory #F2F3EE, deep emerald #003D34, muted teal #0F6A5B, realistic objects or hands, tactile paper-cut, no text in imagery.
 Thumbnail text: uppercase singkat (e.g. HTTP BASIC).
 CTA: Follow @mulaidaribasic / Save buat belajar nanti / Share ke temen yang baru mulai.
-Jangan pakai asterisk untuk italic. Kalimat pakai koma/titik biasa. Dilarang em dash (—), --, dan ---.
+Jangan pakai asterisk untuk italic. Pakai kalimat aktif, koma, dan titik biasa. Dilarang em dash (—), --, dan ---.
 Output hanya markdown file, tanpa penjelasan.`;
 
 const res = await fetch("https://api.z.ai/api/coding/paas/v4/chat/completions", {

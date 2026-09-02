@@ -1,82 +1,65 @@
-# Copy Rules — @mulaidaribasic
+# Copy Rules, @mulaidaribasic
 
-Wajib dibaca sebelum generate script / microblog.
+Panduan ini dipakai untuk semua script reel dan carousel.
 
-## Prinsip
-- Tulis seperti educator personal, bukan brosur agency
-- Satu slide/scene = satu konsep basic
-- Kalimat pendek, jelas, humble
-- Bahasa Indonesia natural; istilah tech boleh (HTTP, Git, API) tanpa diapit asterisk
-- Boleh pakai gaya **Jaksel lo/gue** yang santai, tapi tetap jelas dan nggak alay
-- Jangan pakai: "dampaknya", "solusinya adalah", "di Novagen kami", "digital engineering partner"
-- **Punctuation:** kalimat normal pakai koma/titik. **Jangan** em dash (`—`), double dash (`--`, `---`)
+## Suara brand
 
-## Reels (per scene)
+- Tulis seperti developer yang sedang menjelaskan sesuatu ke teman yang baru mulai.
+- Gunakan bahasa Indonesia santai dan natural, bukan bahasa iklan atau brosur.
+- Pakai “kamu” hanya ketika perlu. Lebih sering gunakan kalimat langsung tanpa pronomina.
+- “Nggak”, “bisa”, “coba”, dan “yuk” boleh dipakai seperlunya. Jangan memaksa slang di setiap kalimat.
+- Jangan memakai “gue/lo” sebagai pola wajib. Gunakan hanya jika konteks kalimat benar-benar terasa alami.
+- Satu scene atau slide membahas satu gagasan utama.
+- Jelaskan istilah teknis dengan analogi sederhana saat pertama kali muncul.
+- Akui batasan dan pengecualian. Hindari klaim absolut seperti “pasti”, “wajib”, atau “langsung jago”.
+
+## Pola kalimat
+
+- Utamakan kalimat aktif: “Browser mengirim request”, bukan “Request dikirim oleh browser”.
+- Mulai dari masalah yang dikenali pemula, lalu beri penjelasan dan contoh.
+- Satu kalimat maksimal sekitar 18 kata jika memungkinkan.
+- Hindari nominalisasi dan kalimat korporat: “melakukan implementasi”, “solusinya adalah”, “dampaknya”.
+- Jangan memakai “yang mana” atau “di mana” sebagai penghubung terjemahan dari bahasa Inggris.
+- Gunakan koma dan titik biasa. Jangan gunakan em dash (`—`), double dash (`--`), atau triple dash (`---`).
+- Jangan memakai asterisk untuk italic. Asterisk hanya boleh dipakai untuk format field Markdown dan accent headline carousel.
+
+## Istilah teknis
+
+- Pertahankan istilah yang lazim: API, Git, HTTP, server, browser, endpoint, database.
+- Beri padanan atau analogi singkat saat istilah belum umum untuk pemula.
+- Jangan menerjemahkan nama produk, command, kode, atau identifier.
+
+## Struktur reels
+
 | Field | Target |
-|-------|--------|
-| Hook headline | 8–14 kata, stop scroll |
-| Hook subtitle | 18–32 kata (1–2 kalimat konteks) |
-| Judul poin | 6–10 kata, punchy |
-| Isi poin | 24–40 kata (2–3 kalimat penjelasan) |
-| CTA | 12–18 kata |
+|---|---|
+| Hook headline | 8–14 kata, memancing rasa ingin tahu |
+| Hook subtitle | 18–32 kata, satu konteks yang jelas |
+| Judul poin | 6–10 kata, konkret |
+| Isi poin | 24–40 kata, dua atau tiga kalimat |
+| CTA | 12–18 kata, lembut dan spesifik |
 
-## IG Microblog (per slide) — carousel 4:5 (1080×1350)
+## Struktur carousel
+
 | Field | Target |
-|-------|--------|
-| Headline | 4–8 kata per baris, `**accent**` biru |
-| Subtitle | 24–40 kata (2–3 kalimat penjelasan) |
-| Detail | 2 bullet, 10–16 kata per bullet |
-| Visual | Sesuai topik basic — lihat panduan di bawah |
-| Code | 2–4 baris (hanya kalau Visual: code) |
-| CTA (slide 6) | Rotate dari pool brief |
-| Caption | detail lengkap di IG feed |
+|---|---|
+| Headline | 4–8 kata per baris, gunakan `**accent**` untuk kata kunci |
+| Subtitle | 24–40 kata, dua atau tiga kalimat |
+| Detail | Dua bullet, 10–16 kata per bullet |
+| Code | 2–4 baris jika memang membantu pemahaman |
+| CTA slide 6 | Satu ajakan yang jelas, bukan tiga ajakan sekaligus |
 
-### Visual — pilih sesuai konteks
+## Larangan isi
 
-| Topik slide | Visual yang cocok |
-|-------------|-------------------|
-| HTTP, REST, browser | `api`, `layers` |
-| Git, terminal, tools | `code`, `pipeline` |
-| Database, SQL | `grid`, `nodes` |
-| Backend, CRUD, NestJS | `layers`, `api`, `code` |
-| Arsitektur sederhana | `monolith`, `layers` |
-| Cloud, deploy | `cloud`, `pipeline` |
-| UX, wireframe | `wireframe` |
-| Hook umum IT basic | `layers`, `code`, `api` |
-| Belajar IT / mindset | `product`, `grid` |
-| Slide CTA / penutup | `none` |
+- Jangan menakut-nakuti atau merendahkan pemula.
+- Jangan menjanjikan pekerjaan, gaji, atau hasil belajar.
+- Jangan memakai jargon tanpa contoh.
+- Jangan menyebut brand lain seolah-olah bagian dari brand ini.
+- Jangan mengulang headline di subtitle tanpa menambah informasi.
 
-### CTA slide 6 — rotate (pilih 1, boleh dibumbui dikit gaya lo/gue)
-- `Save dulu buat lo belajar nanti →`
-- `Follow @mulaidaribasic biar nggak ketinggalan`
-- `Share ke temen lo yang baru mulai`
-- `Link di bio → virgian.tech`
+## CTA pool
 
-## Contoh BAGUS vs JELEK
-
-**Hook jelek:** HTTP request adalah mekanisme fundamental dalam arsitektur web modern yang wajib dipahami developer.
-
-**Hook bagus:** Kirim request ke server, tapi nggak ngerti apa yang terjadi? Mulai dari sini.
-
----
-
-**Poin jelek:** Request dan response merupakan komponen esensial dalam komunikasi client-server yang harus dikuasai.
-
-**Judul bagus:** Request = pesan dari browser  
-**Isi bagus:** Browser kirim HTTP request ke server. Server baca, proses, lalu balikin response. Dua arah, satu siklus.
-
-## Format script (Reels)
-
-```
-### Poin 1
-**Judul:** [6-10 kata, punchy]
-**Isi:** [2-3 kalimat, 24-40 kata]
-```
-
-## Format microblog
-
-```
-## Slide 2
-**Headline:** [4-7 kata, **accent**]
-**Subtitle:** [1-2 kalimat penjelasan]
-```
+- Save dulu, siapa tahu nanti perlu.
+- Follow @mulaidaribasic untuk belajar dari dasar.
+- Share ke teman yang sedang mulai coding.
+- Materi lanjutan ada di virgian.tech.

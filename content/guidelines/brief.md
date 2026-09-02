@@ -11,11 +11,12 @@
 - **Audience:** Junior dev, mahasiswa IT, career switcher, self-taught
 
 ## Tone of Voice
-- Personal, jelas, humble, edukatif — **bukan** agency speak
-- Bahasa Indonesia natural dengan nuansa **Jaksel lo/gue** yang santai, tapi tetap sopan dan gampang dicerna pemula
-- Istilah tech EN yang umum (API, Git, HTTP) oke, asal langsung dikasih analogi
-- Fokus: satu konsep basic per konten → penjelasan sederhana → CTA soft
-- Hindari: fear-mongering, jargon tanpa penjelasan, "di Novagen kami", tone korporat, atau bahasa gaul yang bikin makna jadi nggak jelas
+- Personal, jelas, hangat, dan edukatif, bukan agency speak
+- Bahasa Indonesia santai yang natural. Gunakan “kamu” bila perlu, bukan “gue/lo” sebagai pola wajib.
+- “Nggak”, “bisa”, “coba”, dan “yuk” boleh muncul seperlunya, tanpa memaksa slang.
+- Istilah tech yang umum (API, Git, HTTP) boleh dipakai, lalu jelaskan dengan contoh atau analogi.
+- Mulai dari masalah pemula, jelaskan satu konsep, beri contoh, lalu tutup dengan CTA yang lembut.
+- Hindari fear-mongering, jargon tanpa penjelasan, klaim absolut, dan bahasa korporat.
 
 ## Content Pillars
 1. **Web Basic** — HTTP, REST, HTML/CSS, browser
@@ -29,26 +30,26 @@
 | Platform | Format | Ukuran | Frekuensi | Nuansa |
 |----------|--------|--------|-----------|--------|
 | TikTok Video | 9:16 vertical | 1080×1920 | 3x/minggu | Hook cepat, satu konsep |
-| TikTok Photo Carousel | 9:16 vertical | 1080×1920 | 2x/minggu | Step-by-step basic |
+| TikTok Photo Carousel | 4:5 feed | 1080×1350 | 2x/minggu | Step-by-step basic |
 
 ## Video & Image Specs
 - Resolusi: **1080×1920** (9:16, TikTok feed native)
 - Video: MP4, H.264, 30–60 detik
-- Carousel: PNG per slide, upload sebagai photo slideshow di TikTok
-- Visual: light background `#EFF6FF`, aksen biru `#3B82F6`
+- Carousel: PNG per slide, upload sebagai photo slideshow di TikTok atau Instagram
+- Visual: editorial campaign, photomontage objek nyata, paper-cut, tone emerald dan ivory
 
 ## Brand Kit (Visual)
 
 | Token | Value |
 |-------|-------|
-| Background | `#EFF6FF` |
+| Background | `#F2F3EE` |
 | Surface | `#FFFFFF` |
-| Primary | `#3B82F6` |
-| Primary light | `#DBEAFE` |
-| Text | `#0F172A` |
-| Muted | `#64748B` |
-| Border | `#BFDBFE` |
-| Font | Plus Jakarta Sans |
+| Primary | `#0F6A5B` |
+| Primary light | `#DDEBE6` |
+| Text | `#073B35` |
+| Muted | `#4D6963` |
+| Border | `#CAD8D2` |
+| Font | Be Vietnam Pro |
 
 ## CTA Templates
 - Save buat belajar nanti
